@@ -637,7 +637,241 @@ const regionalEventsData = [
 ];
 
 const partnerDirectoryData = [
-    // --- LABOR SECTOR ---
+    // --- FAITH PARTNERS ---
+    {
+        id: "p-fai-pico",
+        name: "PICO California",
+        city: "Statewide Network",
+        county: "Oakland / Sacramento / Los Angeles",
+        sector: "faith",
+        sectorLabel: "Faith & Justice",
+        description: "California's largest faith-based community organizing network, unifying multi-faith congregations for racial, economic, and immigrant justice.",
+        links: [
+            { type: "website", label: "Website", url: "https://www.picocalifornia.org/" },
+            { type: "facebook", label: "Facebook", url: "https://www.facebook.com/PICOCalifornia/" },
+            { type: "twitter", label: "X/Twitter", url: "https://twitter.com/PICOCalifornia" },
+            { type: "instagram", label: "Instagram", url: "https://www.instagram.com/pico_california/" }
+        ]
+    },
+    {
+        id: "p-fai-clue",
+        name: "CLUE (Clergy and Laity United for Economic Justice)",
+        city: "Los Angeles & Orange County",
+        county: "Southern California Regional",
+        sector: "faith",
+        sectorLabel: "Faith & Worker Justice",
+        description: "Mobilizing interfaith leaders and people of faith to stand alongside low-wage workers and immigrant families in the struggle for economic dignity.",
+        links: [
+            { type: "website", label: "Website", url: "https://www.cluejustice.org/" },
+            { type: "facebook", label: "Facebook", url: "https://www.facebook.com/cluejustice/" },
+            { type: "twitter", label: "X/Twitter", url: "https://twitter.com/cluejustice" },
+            { type: "instagram", label: "Instagram", url: "https://www.instagram.com/cluejustice/" }
+        ]
+    },
+    {
+        id: "p-fai-imhi",
+        name: "Interfaith Movement for Human Integrity",
+        city: "Oakland / San Francisco / LA",
+        county: "Statewide Network",
+        sector: "faith",
+        sectorLabel: "Faith & Immigrant Justice",
+        description: "Mobilizing faith communities to stand for immigrant rights, racial justice, and ending mass incarceration and detention across California.",
+        links: [
+            { type: "website", label: "Website", url: "https://www.im4humanintegrity.org/" },
+            { type: "facebook", label: "Facebook", url: "https://www.facebook.com/im4humanintegrity/" },
+            { type: "twitter", label: "X/Twitter", url: "https://twitter.com/IM4HI" },
+            { type: "instagram", label: "Instagram", url: "https://www.instagram.com/im4humanintegrity/" }
+        ]
+    },
+
+    // --- LABOR PARTNERS ---
+    {
+        id: "p-lab-seiu721",
+        name: "SEIU Local 721",
+        city: "Los Angeles / Southern CA",
+        county: "Southern California Regional",
+        sector: "labor",
+        sectorLabel: "Labor & Public Workers",
+        description: "Representing over 95,000 public service employees, healthcare, and mental health workers across Southern California fighting for worker justice.",
+        links: [
+            { type: "website", label: "Website", url: "https://www.seiu721.org/" },
+            { type: "facebook", label: "Facebook", url: "https://www.facebook.com/seiu721/" },
+            { type: "twitter", label: "X/Twitter", url: "https://twitter.com/seiu721" },
+            { type: "instagram", label: "Instagram", url: "https://www.instagram.com/seiu721/" }
+        ]
+    },
+    {
+        id: "p-lab-seiu1000",
+        name: "SEIU Local 1000",
+        city: "Sacramento / Statewide",
+        county: "Statewide Network",
+        sector: "labor",
+        sectorLabel: "Labor & State Employees",
+        description: "Representing nearly 100,000 California state workers fighting for fair living wages, healthcare, workplace dignity, and economic justice.",
+        links: [
+            { type: "website", label: "Website", url: "https://www.seiu1000.org/" },
+            { type: "facebook", label: "Facebook", url: "https://www.facebook.com/seiu1000/" },
+            { type: "twitter", label: "X/Twitter", url: "https://twitter.com/seiu1000" },
+            { type: "instagram", label: "Instagram", url: "https://www.instagram.com/seiu1000/" }
+        ]
+    },
+    {
+        id: "p-lab-unitehere",
+        name: "UNITE HERE (California Locals)",
+        city: "Los Angeles / San Francisco",
+        county: "Statewide Network",
+        sector: "labor",
+        sectorLabel: "Labor & Hospitality",
+        description: "Representing hospitality, gaming, food service, and airport workers across California, organizing for living wages and immigrant worker rights.",
+        links: [
+            { type: "website", label: "Website", url: "https://unitehere.org/" },
+            { type: "facebook", label: "Facebook", url: "https://www.facebook.com/unitehere/" },
+            { type: "twitter", label: "X/Twitter", url: "https://twitter.com/unitehere" },
+            { type: "instagram", label: "Instagram", url: "https://www.instagram.com/unitehere/" }
+        ]
+    },
+
+    // --- COMMUNITY & CIVIC PARTNERS ---
+    {
+        id: "p-com-accfb",
+        name: "Alameda County Community Food Bank",
+        city: "Oakland",
+        county: "Alameda County",
+        sector: "community",
+        sectorLabel: "Food & Anti-Poverty",
+        description: "Distributing millions of pounds of healthy food annually while advocating for systemic policies to eliminate poverty and hunger in Alameda County.",
+        links: [
+            { type: "website", label: "Website", url: "https://www.accfb.org/" },
+            { type: "facebook", label: "Facebook", url: "https://www.facebook.com/ACCFB/" },
+            { type: "twitter", label: "X/Twitter", url: "https://twitter.com/accfb" },
+            { type: "instagram", label: "Instagram", url: "https://www.instagram.com/accfb/" }
+    },
+    {
+        id: "p-com-unionvecinos",
+        name: "Union de Vecinos",
+        city: "Boyle Heights / East LA",
+        county: "Los Angeles County",
+        sector: "community",
+        sectorLabel: "Tenant Rights & Power",
+        description: "Neighborhood movement in East Los Angeles organizing tenants, defending against displacement, and building community power for housing justice.",
+        links: [
+            { type: "website", label: "Website", url: "https://www.uniondevecinos.org/" },
+            { type: "facebook", label: "Facebook", url: "https://www.facebook.com/UniondeVecinos/" },
+            { type: "instagram", label: "Instagram", url: "https://www.instagram.com/uniondevecinos/" }
+        ]
+    },
+    {
+        id: "p-com-cahomeless",
+        name: "California Union of the Homeless",
+        city: "Statewide Network",
+        county: "Los Angeles / Sacramento / Bay Area",
+        sector: "community",
+        sectorLabel: "Unsheltered Civil Rights",
+        description: "Organization led by unhoused people dedicated to securing housing, civil rights, and human dignity under the banner 'You Only Get What You're Organized to Take'.",
+        links: [
+            { type: "facebook", label: "Facebook", url: "https://www.facebook.com/CaliforniaUnionoftheHomeless/" },
+            { type: "twitter", label: "X/Twitter", url: "https://twitter.com/homelessunionca" }
+        ]
+    },
+    {
+        id: "p-com-latu",
+        name: "LA Tenants Union (LATU)",
+        city: "Los Angeles",
+        county: "Los Angeles County",
+        sector: "community",
+        sectorLabel: "Housing Justice",
+        description: "Autonomous, member-led tenant union organizing tenants across Los Angeles to fight rent hikes, evictions, and gentrification through collective action.",
+        links: [
+            { type: "website", label: "Website", url: "https://latenantsunion.org/" },
+            { type: "facebook", label: "Facebook", url: "https://www.facebook.com/latenantsunion/" },
+            { type: "twitter", label: "X/Twitter", url: "https://twitter.com/LATenantsUnion" },
+            { type: "instagram", label: "Instagram", url: "https://www.instagram.com/latenantsunion/" }
+        ]
+    },
+    {
+        id: "p-com-gws",
+        name: "Global Women’s Strike",
+        city: "Los Angeles / San Francisco",
+        county: "Statewide & Global",
+        sector: "community",
+        sectorLabel: "Gender & Care Work",
+        description: "International network advocating for an unwaged work income, valuing all caregiving labor, and ending poverty, militarism, and systemic oppression.",
+        links: [
+            { type: "website", label: "Website", url: "https://globalwomenstrike.net/" },
+            { type: "facebook", label: "Facebook", url: "https://www.facebook.com/globalwomenstrike/" },
+            { type: "twitter", label: "X/Twitter", url: "https://twitter.com/womenstrike" }
+        ]
+    },
+    {
+        id: "p-com-lacan",
+        name: "LA CAN (Los Angeles Community Action Network)",
+        city: "Skid Row / Downtown LA",
+        county: "Los Angeles County",
+        sector: "community",
+        sectorLabel: "Human Rights & Housing",
+        description: "Grassroots organization in Skid Row organizing extremely low-income residents for housing justice, civil rights, health equity, and women's leadership.",
+        links: [
+            { type: "website", label: "Website", url: "https://cangress.org/" },
+            { type: "facebook", label: "Facebook", url: "https://www.facebook.com/LACANSkidRow/" },
+            { type: "twitter", label: "X/Twitter", url: "https://twitter.com/LACANSkidRow" },
+            { type: "instagram", label: "Instagram", url: "https://www.instagram.com/lacan_skidrow/" }
+        ]
+    },
+    {
+        id: "p-com-wrap",
+        name: "Western Regional Advocacy Project (WRAP)",
+        city: "San Francisco",
+        county: "West Coast Regional",
+        sector: "community",
+        sectorLabel: "Human Rights & Housing",
+        description: "Regional coalition organizing unhoused and poor people's organizations to restore federal funding for affordable housing and end criminalization.",
+        links: [
+            { type: "website", label: "Website", url: "https://wraphome.org/" },
+            { type: "facebook", label: "Facebook", url: "https://www.facebook.com/wraphome/" },
+            { type: "twitter", label: "X/Twitter", url: "https://twitter.com/wraphome" },
+            { type: "instagram", label: "Instagram", url: "https://www.instagram.com/wraphome/" }
+        ]
+    },
+    {
+        id: "p-com-alexandria",
+        name: "Alexandria House",
+        city: "Los Angeles",
+        county: "Los Angeles County",
+        sector: "community",
+        sectorLabel: "Women & Children Shelter",
+        description: "Transitional residence and community center in Los Angeles providing safe housing and supportive services for women and children moving from crisis to stability.",
+        links: [
+            { type: "website", label: "Website", url: "https://www.alexandriahouse.org/" },
+            { type: "facebook", label: "Facebook", url: "https://www.facebook.com/AlexandriaHouseLA/" },
+            { type: "instagram", label: "Instagram", url: "https://www.instagram.com/alexandriahousela/" }
+        ]
+    },
+    {
+        id: "p-com-mfso",
+        name: "Military Families Speak Out",
+        city: "Statewide Network",
+        county: "Statewide / National",
+        sector: "community",
+        sectorLabel: "Anti-Militarism & Veterans",
+        description: "Organization of military families opposing unjust wars, demanding resources for veterans and care programs, and advocating to redirect military spending to human needs.",
+        links: [
+            { type: "website", label: "Website", url: "https://militaryfamiliesspeakout.org/" },
+            { type: "facebook", label: "Facebook", url: "https://www.facebook.com/MilitaryFamiliesSpeakOut/" }
+        ]
+    },
+    {
+        id: "p-com-feelthebern",
+        name: "Feel the Bern",
+        city: "Statewide Network",
+        county: "Statewide Network",
+        sector: "community",
+        sectorLabel: "Grassroots Progressive",
+        description: "Grassroots progressive volunteer organization advancing policies for Medicare for All, living wages, climate justice, and expanding voting rights.",
+        links: [
+            { type: "website", label: "Website", url: "https://feelthebern.org/" },
+            { type: "facebook", label: "Facebook", url: "https://www.facebook.com/feelthebern/" }
+        ]
+    },
     {
         id: "p-lab-1",
         name: "Alameda Labor Council (AFL-CIO)",
@@ -1466,7 +1700,7 @@ function filterAndRenderDirectory() {
             <div>
                 <div class="flex items-center justify-between gap-2 mb-3">
                     <span class="px-2.5 py-0.5 rounded text-xs font-bold uppercase tracking-wider ${getSectorBadgeStyle(partner.sector)}">
-                        ${partner.sectorLabel}
+                        ${getCanonicalSectorLabel(partner.sector || partner.sectorLabel)}
                     </span>
                     <span class="text-xs font-bold text-gray-500">
                         <i class="fas fa-map-marker-alt text-ppc-red mr-1"></i> ${partner.city}
@@ -1493,17 +1727,18 @@ function filterAndRenderDirectory() {
     `).join('');
 }
 
+function getCanonicalSectorLabel(sector) {
+    const s = (sector || '').toLowerCase();
+    if (s.includes('labor')) return 'Labor';
+    if (s.includes('faith')) return 'Faith';
+    return 'Community';
+}
+
 function getSectorBadgeStyle(sector) {
-    switch(sector) {
-        case 'labor':
-            return 'bg-blue-100 text-blue-900 border border-blue-300';
-        case 'faith':
-            return 'bg-purple-100 text-purple-900 border border-purple-300';
-        case 'community':
-            return 'bg-emerald-100 text-emerald-900 border border-emerald-300';
-        default:
-            return 'bg-gray-100 text-gray-900 border border-gray-300';
-    }
+    const s = (sector || '').toLowerCase();
+    if (s.includes('labor')) return 'bg-blue-100 text-blue-900 border border-blue-300';
+    if (s.includes('faith')) return 'bg-purple-100 text-purple-900 border border-purple-300';
+    return 'bg-emerald-100 text-emerald-900 border border-emerald-300';
 }
 
 function getSocialIcon(type) {
