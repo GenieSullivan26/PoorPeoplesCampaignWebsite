@@ -1,12 +1,14 @@
 /* 
  * California Poor People's Campaign - Custom Stylesystem
- * Brand Palette: Yellow (#FFCC00), Stark Black (#000000), Red (#E31837), Crisp White (#FFFFFF)
+ * Style Guide Brand Palette: Yellow (#F6DA18), Taupe (#878171), Stark Black (#000000), Crisp White (#FFFFFF)
+ * Style Guide Fonts: Open Sans ExtraBold & Raleway Heavy (Titles in ALL CAPS), Open Sans (Paragraphs)
  */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Oswald:wght@500;600;700&family=Bebas+Neue&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Raleway:wght@700;800;900&display=swap');
 
 :root {
-    --ppc-yellow: #FFCC00;
+    --ppc-yellow: #F6DA18;
+    --ppc-taupe: #878171;
     --ppc-black: #000000;
     --ppc-red: #E31837;
     --ppc-dark: #121212;
@@ -15,15 +17,24 @@
 }
 
 body {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Open Sans', sans-serif;
+    line-height: 1.4;
     background-color: #FFFFFF;
     color: #111827;
     overflow-x: hidden;
 }
 
 h1, h2, h3, h4, .font-heading, .font-condensed {
-    font-family: 'Oswald', sans-serif;
+    font-family: 'Open Sans', 'Raleway', sans-serif;
+    font-weight: 800;
+    text-transform: uppercase;
     letter-spacing: 0.02em;
+}
+
+.font-raleway {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 800;
+    text-transform: uppercase;
 }
 
 /* High Contrast Navigation Bar */
@@ -33,7 +44,8 @@ h1, h2, h3, h4, .font-heading, .font-condensed {
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    padding: 0.5rem 0.75rem;
+    padding: 0.25rem 0.5rem;
+    color: #000000;
     transition: all 0.2s ease-in-out;
 }
 
@@ -48,33 +60,43 @@ h1, h2, h3, h4, .font-heading, .font-condensed {
 .nav-tab-button.active::after {
     content: '';
     position: absolute;
-    bottom: -4px;
+    bottom: -9px;
     left: 0;
     right: 0;
-    height: 4px;
+    height: 3px;
     background-color: var(--ppc-red);
-    border-radius: 2px;
+    border-radius: 0;
+}
+
+.nav-tab-button.donate-link {
+    color: var(--ppc-red) !important;
+    background-color: rgba(227, 24, 55, 0.15);
+    padding: 0.15rem 0.6rem;
+    border-radius: 0.25rem;
+    transition: all 0.2s ease;
+}
+
+.nav-tab-button.donate-link:hover {
+    background-color: rgba(227, 24, 55, 0.3);
 }
 
 /* GOTV Highlight Badge */
 .gotv-badge-btn {
     background-color: var(--ppc-black);
     color: #FFFFFF;
-    border: 2px solid var(--ppc-black);
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+    border: none;
+    box-shadow: none;
     transition: all 0.2s ease;
 }
 
 .gotv-badge-btn:hover {
-    background-color: var(--ppc-red);
-    border-color: var(--ppc-red);
-    transform: translateY(-1px);
+    background-color: #222222;
+    color: #FFFFFF;
 }
 
 .gotv-badge-btn.active {
-    background-color: var(--ppc-red);
-    border-color: var(--ppc-black);
-    box-shadow: 0 0 0 3px var(--ppc-yellow);
+    background-color: var(--ppc-black);
+    color: #FFFFFF;
 }
 
 /* Logo Silhouette Graphics */
@@ -100,7 +122,7 @@ h1, h2, h3, h4, .font-heading, .font-condensed {
 }
 
 .map-region-norcal {
-    fill: #FFCC00;
+    fill: #F6DA18;
 }
 
 .map-region-socal {

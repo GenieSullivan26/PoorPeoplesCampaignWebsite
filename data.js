@@ -726,7 +726,7 @@ export const partnerDirectoryData = [
         ]
     },
 
-    // --- COMMUNITY & CIVIC PARTNERS ---
+    // --- COMMUNITY PARTNERS ---
     {
         id: "p-com-accfb",
         name: "Alameda County Community Food Bank",
@@ -1018,7 +1018,7 @@ export const partnerDirectoryData = [
         ]
     },
 
-    // --- COMMUNITY & CIVIC SECTOR ---
+    // --- COMMUNITY SECTOR ---
     {
         id: "p-com-1",
         name: "Oakland Rising",

@@ -731,7 +731,7 @@ const partnerDirectoryData = [
         ]
     },
 
-    // --- COMMUNITY & CIVIC PARTNERS ---
+    // --- COMMUNITY PARTNERS ---
     {
         id: "p-com-accfb",
         name: "Alameda County Community Food Bank",
@@ -745,6 +745,7 @@ const partnerDirectoryData = [
             { type: "facebook", label: "Facebook", url: "https://www.facebook.com/ACCFB/" },
             { type: "twitter", label: "X/Twitter", url: "https://twitter.com/accfb" },
             { type: "instagram", label: "Instagram", url: "https://www.instagram.com/accfb/" }
+        ]
     },
     {
         id: "p-com-unionvecinos",
@@ -1305,12 +1306,17 @@ window.switchTab = function(tabId, updateHash = true) {
     views.forEach(v => v.classList.add('hidden'));
 
     // Show target view section
-    const targetView = document.getElementById(`view-${tabId}`);
-    if (targetView) {
-        targetView.classList.remove('hidden');
-    } else {
+    if (tabId === 'about') {
         const homeView = document.getElementById('view-home');
         if (homeView) homeView.classList.remove('hidden');
+    } else {
+        const targetView = document.getElementById(`view-${tabId}`);
+        if (targetView) {
+            targetView.classList.remove('hidden');
+        } else {
+            const homeView = document.getElementById('view-home');
+            if (homeView) homeView.classList.remove('hidden');
+        }
     }
 
     // Update active nav button styles
@@ -1331,8 +1337,17 @@ window.switchTab = function(tabId, updateHash = true) {
         window.location.hash = tabId;
     }
 
-    // Scroll to top
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    // Scroll to top or about section
+    if (tabId === 'about') {
+        const aboutSec = document.getElementById('about-section');
+        if (aboutSec) {
+            aboutSec.scrollIntoView({ behavior: 'smooth' });
+        } else {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
 };
 
 // Global Region Selector
@@ -1377,25 +1392,14 @@ window.selectRegion = function(regionKey) {
 
     if (statsContainer) {
         statsContainer.innerHTML = `
-            <div class="bg-gray-50 p-4 rounded-lg border-l-4 border-black">
-                <span class="text-xs text-gray-500 font-bold uppercase block">Counties Covered</span>
-                <span class="text-2xl font-black text-black">${regionData.countiesCount} Counties</span>
-            </div>
-            <div class="bg-gray-50 p-4 rounded-lg border-l-4 border-ppc-yellow">
-                <span class="text-xs text-gray-500 font-bold uppercase block">Grassroots Organizers</span>
-                <span class="text-2xl font-black text-black">${regionData.stats.organizers}</span>
-            </div>
-            <div class="bg-gray-50 p-4 rounded-lg border-l-4 border-ppc-red md:col-span-2">
-                <span class="text-xs text-gray-500 font-bold uppercase block">Key Priorities</span>
-                <span class="text-sm font-bold text-gray-800">${regionData.stats.keyPriorities}</span>
-            </div>
-            <div class="bg-black text-white p-4 rounded-lg md:col-span-2 flex items-center justify-between">
+            <div class="bg-black text-white p-6 rounded-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-2 border-black shadow-[4px_4px_0px_#F6DA18]">
                 <div>
-                    <span class="text-xs text-ppc-yellow font-bold uppercase block">Organizing Hubs</span>
-                    <span class="text-sm font-medium">${regionData.activeHubs.join(' • ')}</span>
+                    <span class="text-xs text-ppc-yellow font-bold uppercase tracking-wider block mb-1">Organizing Hubs</span>
+                    <span class="text-base font-semibold leading-relaxed">${regionData.activeHubs.join(' • ')}</span>
                 </div>
-                <button onclick="window.switchTab('gotv')" class="bg-ppc-yellow text-black hover:bg-yellow-400 font-bold px-3 py-1.5 rounded text-xs uppercase transition-colors whitespace-nowrap ml-2">
-                    View Events <i class="fas fa-arrow-right ml-1"></i>
+                <button onclick="window.switchTab('gotv')" class="bg-ppc-yellow text-black hover:bg-yellow-400 font-bold px-5 py-3 rounded-lg text-xs uppercase tracking-wider transition-all whitespace-nowrap flex-shrink-0 flex items-center gap-2 border border-black shadow-sm">
+                    <span>View GOTV Events</span>
+                    <i class="fas fa-arrow-right text-xs"></i>
                 </button>
             </div>
         `;
@@ -1465,7 +1469,7 @@ function initNavigation() {
 
     window.addEventListener('hashchange', () => {
         const hash = window.location.hash.replace('#', '');
-        if (hash && ['home', 'gotv', 'directory', 'about', 'learn', 'action', 'press', 'reconstruction', 'donate'].includes(hash)) {
+        if (hash && ['home', 'gotv', 'directory', 'about', 'action', 'press', 'donate'].includes(hash)) {
             window.switchTab(hash, false);
         }
     });
@@ -1482,7 +1486,7 @@ function closeMobileMenu() {
 
 function handleInitialRoute() {
     const hash = window.location.hash.replace('#', '');
-    if (hash && ['home', 'gotv', 'directory', 'about', 'learn', 'action', 'press', 'reconstruction', 'donate'].includes(hash)) {
+    if (hash && ['home', 'gotv', 'directory', 'about', 'action', 'press', 'donate'].includes(hash)) {
         window.switchTab(hash, false);
     } else {
         window.switchTab('home', false);

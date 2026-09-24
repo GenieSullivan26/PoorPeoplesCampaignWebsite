@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="California Poor People's Campaign: A National Call for Moral Revival. GOTV 2026 Voter Center, Regional Mobilization, and Partner Network.">
+    <meta name="description" content="California Poor People's Campaign: A National Call for Moral Revival. GOTV 2026 Voter Center, Regional Mobilization, and Partners.">
     <title>California Poor People's Campaign | GOTV 2026 & Mobilization Portal</title>
     
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Raleway:wght@700;800;900&display=swap" rel="stylesheet">
     
     <!-- Font Awesome Icons -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
@@ -22,16 +22,19 @@
                 extend: {
                     colors: {
                         ppc: {
-                            yellow: '#FFCC00',
+                            yellow: '#F6DA18',
+                            taupe: '#878171',
                             red: '#E31837',
                             black: '#000000',
                             dark: '#111827',
-                            gray: '#F8FAFC'
+                            gray: '#878171'
                         }
                     },
                     fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        condensed: ['Oswald', 'sans-serif']
+                        sans: ['Open Sans', 'sans-serif'],
+                        heading: ['Open Sans', 'sans-serif'],
+                        condensed: ['Open Sans', 'sans-serif'],
+                        raleway: ['Raleway', 'sans-serif']
                     }
                 }
             }
@@ -43,53 +46,78 @@
 </head>
 <body class="bg-white text-gray-900 flex flex-col min-h-screen">
 
-    <!-- TOP ANNOUNCEMENT BAR -->
-    <div class="bg-ppc-black text-ppc-yellow px-4 py-2 border-b-2 border-ppc-yellow text-center text-xs md:text-sm font-bold uppercase tracking-wider flex items-center justify-center gap-2">
-        <span class="bg-ppc-red text-white px-2 py-0.5 rounded text-[10px] font-black animate-pulse">MOBILIZE NOW</span>
-        <span>2026 CA Midterms Voting Begins October 5! Turn Out The Vote In Your County</span>
-        <button onclick="window.switchTab('gotv')" class="underline hover:text-white ml-2 text-xs font-bold">Explore GOTV Hub &rarr;</button>
-    </div>
-
     <!-- TOP HEADER & BRANDING -->
-    <header class="bg-[#FFCC00] text-black border-b-[6px] border-black w-full relative z-40 shadow-md">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-5">
+    <header class="bg-[#F6DA18] text-black w-full relative z-40 border-t-4 border-black pt-4 pb-3">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col items-center justify-center">
                 
-                <!-- OFFICIAL CALIFORNIA PPC LOGO IMAGE -->
-                <div class="flex flex-col items-center mb-3 cursor-pointer group w-full max-w-lg" onclick="window.switchTab('home')" aria-label="CA Poor People's Campaign Home">
-                    <img src="/home/genie/.gemini/antigravity-ide/brain/068b9ade-fde6-4639-ac46-d54f073874b9/media__1790219858682.png" 
-                         alt="California Poor People's Campaign - A National Call for Moral Revival" 
-                         class="w-full h-auto max-h-48 object-contain drop-shadow-[0_4px_12px_rgba(0,0,0,0.4)] group-hover:scale-[1.02] transition-transform">
+                <!-- OFFICIAL CALIFORNIA PPC BANNER LOGO -->
+                <div class="relative w-full max-w-5xl mx-auto my-2 cursor-pointer group" onclick="window.switchTab('home')" aria-label="CA Poor People's Campaign Home">
+                    
+                    <!-- Black Pill Banner Container -->
+                    <div class="bg-black text-white rounded-2xl px-4 sm:px-8 py-3.5 shadow-xl relative z-0 flex items-center justify-between gap-2 border border-gray-900 group-hover:scale-[1.003] transition-transform">
+                        
+                        <!-- Left Column: CALIFORNIA -->
+                        <div class="flex items-center gap-3 sm:gap-4 flex-shrink-0">
+                            <span class="font-condensed font-bold text-base sm:text-xl md:text-2xl tracking-widest text-white uppercase">CALIFORNIA</span>
+                            <div class="h-6 sm:h-8 w-[1px] bg-gray-500"></div>
+                        </div>
+
+                        <!-- Center Column: POOR PEOPLE'S CAMPAIGN + Hashtag -->
+                        <div class="flex flex-col items-center text-center px-1 sm:px-3">
+                            <h1 class="font-condensed font-black text-lg sm:text-2xl md:text-3xl lg:text-4xl tracking-wide text-white uppercase leading-none">POOR PEOPLE'S CAMPAIGN</h1>
+                            <span class="font-sans font-bold text-[10px] sm:text-xs md:text-sm tracking-wider text-white mt-1">#FightPovertyNotThePoor</span>
+                        </div>
+
+                        <!-- Right Column: A NATIONAL CALL for MORAL REVIVAL -->
+                        <div class="flex items-center gap-3 sm:gap-4 flex-shrink-0">
+                            <div class="h-6 sm:h-8 w-[1px] bg-gray-500"></div>
+                            <div class="font-condensed text-left text-white leading-tight uppercase">
+                                <div class="text-[9px] sm:text-[10px] md:text-xs tracking-wider text-gray-300">A NATIONAL CALL for</div>
+                                <div class="text-xs sm:text-sm md:text-base font-bold tracking-wider text-white">MORAL REVIVAL</div>
+                            </div>
+                        </div>
+
+                    </div>
                 </div>
 
                 <!-- MAIN NAVIGATION BAR (DESKTOP) -->
-                <div class="w-full flex items-center justify-between border-t-2 border-b-2 border-black pt-2 pb-2 mt-2">
+                <div class="w-full border-t border-b border-black py-2 mt-3">
                     
-                    <!-- Desktop Nav Links -->
-                    <nav class="hidden lg:flex flex-wrap justify-center items-center gap-x-6 gap-y-2 text-xl font-condensed font-bold uppercase tracking-wider mx-auto">
-                        <button onclick="window.switchTab('home')" data-tab="home" class="nav-link nav-tab-button active">ABOUT</button>
-                        <button onclick="window.switchTab('learn')" data-tab="learn" class="nav-link nav-tab-button">LEARN</button>
+                    <!-- Desktop Nav Links with Bullet Dots -->
+                    <nav class="hidden lg:flex flex-wrap justify-center items-center gap-x-2 text-xl font-condensed font-bold uppercase tracking-wider mx-auto">
+                        <button onclick="window.switchTab('home')" data-tab="home" class="nav-link nav-tab-button active">HOME</button>
+                        <span class="text-black font-bold text-sm mx-2">•</span>
+
+                        <button onclick="window.switchTab('about')" data-tab="about" class="nav-link nav-tab-button">ABOUT</button>
+                        <span class="text-black font-bold text-sm mx-2">•</span>
+
                         <button onclick="window.switchTab('action')" data-tab="action" class="nav-link nav-tab-button">TAKE ACTION</button>
+                        <span class="text-black font-bold text-sm mx-2">•</span>
+
                         <button onclick="window.switchTab('press')" data-tab="press" class="nav-link nav-tab-button">PRESS</button>
-                        <button onclick="window.switchTab('reconstruction')" data-tab="reconstruction" class="nav-link nav-tab-button">3RD RECONSTRUCTION</button>
-                        <button onclick="window.switchTab('directory')" data-tab="directory" class="nav-link nav-tab-button">PARTNER NETWORK</button>
-                        <button onclick="window.switchTab('donate')" data-tab="donate" class="nav-link nav-tab-button text-ppc-red">DONATE</button>
+                        <span class="text-black font-bold text-sm mx-2">•</span>
+
+                        <button onclick="window.switchTab('directory')" data-tab="directory" class="nav-link nav-tab-button">PARTNERS</button>
+                        <span class="text-black font-bold text-sm mx-2">•</span>
+
+                        <button onclick="window.switchTab('donate')" data-tab="donate" class="nav-link nav-tab-button donate-link">DONATE</button>
                         
-                        <span class="text-black px-1">|</span>
+                        <span class="text-black font-bold text-xl mx-3">|</span>
                         
                         <!-- GOTV Badge Highlight -->
-                        <button onclick="window.switchTab('gotv')" data-tab="gotv" class="nav-link gotv-badge-btn font-condensed font-bold text-lg px-4 py-1.5 rounded-md flex items-center gap-2 uppercase">
-                            <i class="fas fa-vote-yea text-ppc-yellow"></i> GOTV 2026
+                        <button onclick="window.switchTab('gotv')" data-tab="gotv" class="nav-link gotv-badge-btn font-condensed font-bold text-base px-4 py-1.5 rounded-lg flex items-center gap-2 uppercase">
+                            <i class="fas fa-vote-yea text-[#F6DA18]"></i> GOTV 2026
                         </button>
                     </nav>
 
                     <!-- Mobile Navigation Bar Header -->
                     <div class="lg:hidden flex items-center justify-between w-full px-2">
-                        <button onclick="window.switchTab('gotv')" data-tab="gotv" class="nav-link gotv-badge-btn text-sm font-bold px-3 py-1.5 rounded flex items-center gap-1.5 uppercase">
-                            <i class="fas fa-vote-yea text-ppc-yellow"></i> GOTV 2026
+                        <button onclick="window.switchTab('gotv')" data-tab="gotv" class="nav-link gotv-badge-btn text-sm font-bold px-3 py-1.5 rounded-lg flex items-center gap-1.5 uppercase">
+                            <i class="fas fa-vote-yea text-[#F6DA18]"></i> GOTV 2026
                         </button>
 
-                        <button id="mobile-menu-btn" aria-label="Toggle Navigation Menu" aria-expanded="false" class="p-2 text-2xl text-black focus:outline-none border-2 border-black rounded bg-white">
+                        <button id="mobile-menu-btn" aria-label="Toggle Navigation Menu" aria-expanded="false" class="p-2 text-xl text-black focus:outline-none border border-black rounded bg-white">
                             <i class="fas fa-bars"></i>
                         </button>
                     </div>
@@ -97,12 +125,11 @@
 
                 <!-- MOBILE DROPDOWN MENU -->
                 <div id="mobile-menu" class="hidden lg:hidden w-full bg-black text-white mt-3 p-4 rounded-lg border-2 border-ppc-yellow space-y-3 font-condensed font-bold text-xl uppercase tracking-wider text-center shadow-xl">
-                    <button onclick="window.switchTab('home')" data-tab="home" class="nav-link block w-full py-2 hover:text-ppc-yellow border-b border-gray-800">ABOUT</button>
-                    <button onclick="window.switchTab('learn')" data-tab="learn" class="nav-link block w-full py-2 hover:text-ppc-yellow border-b border-gray-800">LEARN</button>
+                    <button onclick="window.switchTab('home')" data-tab="home" class="nav-link block w-full py-2 hover:text-ppc-yellow border-b border-gray-800">HOME</button>
+                    <button onclick="window.switchTab('about')" data-tab="about" class="nav-link block w-full py-2 hover:text-ppc-yellow border-b border-gray-800">ABOUT</button>
                     <button onclick="window.switchTab('action')" data-tab="action" class="nav-link block w-full py-2 hover:text-ppc-yellow border-b border-gray-800">TAKE ACTION</button>
                     <button onclick="window.switchTab('press')" data-tab="press" class="nav-link block w-full py-2 hover:text-ppc-yellow border-b border-gray-800">PRESS</button>
-                    <button onclick="window.switchTab('reconstruction')" data-tab="reconstruction" class="nav-link block w-full py-2 hover:text-ppc-yellow border-b border-gray-800">3RD RECONSTRUCTION</button>
-                    <button onclick="window.switchTab('directory')" data-tab="directory" class="nav-link block w-full py-2 hover:text-ppc-yellow border-b border-gray-800">PARTNER NETWORK</button>
+                    <button onclick="window.switchTab('directory')" data-tab="directory" class="nav-link block w-full py-2 hover:text-ppc-yellow border-b border-gray-800">PARTNERS</button>
                     <button onclick="window.switchTab('donate')" data-tab="donate" class="nav-link block w-full py-2 text-ppc-yellow border-b border-gray-800">DONATE</button>
                     <button onclick="window.switchTab('gotv')" data-tab="gotv" class="nav-link block w-full py-3 bg-ppc-red text-white rounded mt-2">GOTV 2026 HUB</button>
                 </div>
@@ -143,7 +170,7 @@
                                     <i class="fas fa-vote-yea text-2xl"></i> GOTV 2026 CENTER
                                 </button>
                                 <button onclick="window.switchTab('directory')" class="bg-white text-black hover:bg-gray-100 font-condensed font-bold text-xl px-8 py-4 rounded-xl border-3 border-black shadow-[4px_4px_0px_#000000] hover:translate-y-[-2px] transition-all flex items-center justify-center gap-3">
-                                    <i class="fas fa-users text-2xl text-ppc-red"></i> PARTNER NETWORK
+                                    <i class="fas fa-users text-2xl text-ppc-red"></i> PARTNERS
                                 </button>
                             </div>
                         </div>
@@ -151,7 +178,7 @@
                         <!-- Hero Media Showcase -->
                         <div class="lg:col-span-5 flex justify-center">
                             <div class="relative w-full max-w-md bg-ppc-yellow p-3 rounded-2xl border-4 border-black shadow-[8px_8px_0px_#000000]">
-                                <img id="hero-img" src="assets/hero.png" alt="California Poor People's Campaign Rally Banner" class="w-full h-auto rounded-xl border-2 border-black object-cover max-h-[380px]">
+                                <img id="hero-img" src="/home/genie/.gemini/antigravity-ide/brain/068b9ade-fde6-4639-ac46-d54f073874b9/media__1790219858682.png" alt="California Poor People's Campaign Rally Banner" class="w-full h-auto rounded-xl border-2 border-black object-contain max-h-[380px] bg-black p-4">
                                 <div class="bg-black text-white p-3 rounded-lg mt-3 text-center border border-black flex items-center justify-center gap-3">
                                     <img src="/home/genie/.gemini/antigravity-ide/brain/068b9ade-fde6-4639-ac46-d54f073874b9/media__1790219858682.png" alt="Logo" class="h-14 w-auto object-contain flex-shrink-0">
                                     <div class="text-left">
@@ -196,27 +223,55 @@
                                 <i class="fas fa-map-marked-alt text-ppc-red"></i> State Map Selector
                             </h3>
 
-                            <svg viewBox="0 0 400 500" class="ca-map-svg">
+                            <svg viewBox="0 0 450 510" class="ca-map-svg w-full max-w-[340px] h-auto drop-shadow-lg">
                                 <g id="ca-map-group">
                                     <!-- NORTHERN CALIFORNIA REGION SVG PATH -->
                                     <path id="map-path-norcal" onclick="window.selectRegion('norcal')" class="map-region map-region-norcal active-region" 
-                                          d="M 110,40 L 190,40 L 230,110 L 290,160 L 260,250 L 170,230 L 130,190 L 70,110 Z" 
+                                          d="M 90,30 L 240,30 L 240,140 L 220,195 L 345,345 L 160,345 C 148,320 138,300 130,285 C 122,270 115,260 115,260 C 110,245 95,210 90,190 C 82,160 80,130 80,130 C 82,90 86,50 90,30 Z" 
                                           tabindex="0" role="button" aria-label="Northern California Region" />
                                     
                                     <!-- SOUTHERN CALIFORNIA REGION SVG PATH -->
                                     <path id="map-path-socal" onclick="window.selectRegion('socal')" class="map-region map-region-socal" 
-                                          d="M 260,250 L 330,280 L 360,380 L 290,460 L 220,440 L 170,230 Z" 
+                                          d="M 160,345 L 345,345 L 380,390 C 378,415 374,440 370,455 L 300,465 C 285,450 278,442 275,440 C 255,422 235,412 225,400 C 210,395 195,391 190,390 C 180,375 170,360 160,345 Z" 
                                           tabindex="0" role="button" aria-label="Southern California Region" />
 
-                                    <!-- Map Markers & Labels -->
-                                    <g class="pointer-events-none">
-                                        <!-- NorCal Label -->
-                                        <rect x="120" y="115" width="110" height="30" rx="6" fill="#000000" />
-                                        <text x="175" y="135" fill="#FFCC00" font-family="Oswald" font-size="14" font-weight="bold" text-anchor="middle">NORTHERN CA</text>
+                                    <!-- Major California City Markers -->
+                                    <g class="pointer-events-none font-bold">
+                                        <!-- Sacramento -->
+                                        <circle cx="205" cy="190" r="5" fill="#E31837" stroke="#FFFFFF" stroke-width="2" />
+                                        <rect x="213" y="179" width="82" height="20" rx="4" fill="#000000" stroke="#FFFFFF" stroke-width="1" />
+                                        <text x="254" y="193" fill="#FFFFFF" font-family="Inter" font-size="10" font-weight="800" text-anchor="middle">Sacramento</text>
 
-                                        <!-- SoCal Label -->
-                                        <rect x="215" y="325" width="110" height="30" rx="6" fill="#000000" />
-                                        <text x="270" y="345" fill="#FFFFFF" font-family="Oswald" font-size="14" font-weight="bold" text-anchor="middle">SOUTHERN CA</text>
+                                        <!-- San Francisco / Bay Area -->
+                                        <circle cx="118" cy="260" r="5" fill="#E31837" stroke="#FFFFFF" stroke-width="2" />
+                                        <rect x="18" y="249" width="94" height="20" rx="4" fill="#000000" stroke="#FFFFFF" stroke-width="1" />
+                                        <text x="65" y="263" fill="#FFFFFF" font-family="Inter" font-size="10" font-weight="800" text-anchor="middle">San Francisco</text>
+
+                                        <!-- Fresno -->
+                                        <circle cx="220" cy="310" r="4.5" fill="#E31837" stroke="#FFFFFF" stroke-width="2" />
+                                        <rect x="228" y="299" width="56" height="20" rx="4" fill="#000000" stroke="#FFFFFF" stroke-width="1" />
+                                        <text x="256" y="313" fill="#FFFFFF" font-family="Inter" font-size="10" font-weight="800" text-anchor="middle">Fresno</text>
+
+                                        <!-- Los Angeles -->
+                                        <circle cx="230" cy="410" r="5" fill="#F6DA18" stroke="#000000" stroke-width="2" />
+                                        <rect x="135" y="399" width="88" height="22" rx="4" fill="#000000" stroke="#F6DA18" stroke-width="1.5" />
+                                        <text x="179" y="414" fill="#F6DA18" font-family="Open Sans" font-size="11" font-weight="800" text-anchor="middle">Los Angeles</text>
+
+                                        <!-- San Diego -->
+                                        <circle cx="295" cy="460" r="5" fill="#F6DA18" stroke="#000000" stroke-width="2" />
+                                        <rect x="303" y="449" width="78" height="22" rx="4" fill="#000000" stroke="#F6DA18" stroke-width="1.5" />
+                                        <text x="342" y="464" fill="#F6DA18" font-family="Open Sans" font-size="11" font-weight="800" text-anchor="middle">San Diego</text>
+                                    </g>
+
+                                    <!-- Map Region Badges -->
+                                    <g class="pointer-events-none">
+                                        <!-- NorCal Badge -->
+                                        <rect x="110" y="95" width="115" height="30" rx="6" fill="#000000" stroke="#F6DA18" stroke-width="1.5" />
+                                        <text x="167" y="115" fill="#F6DA18" font-family="Open Sans" font-size="14" font-weight="bold" text-anchor="middle">NORTHERN CA</text>
+
+                                        <!-- SoCal Badge -->
+                                        <rect x="235" y="355" width="115" height="30" rx="6" fill="#000000" stroke="#FFFFFF" stroke-width="1.5" />
+                                        <text x="292" y="375" fill="#FFFFFF" font-family="Oswald" font-size="14" font-weight="bold" text-anchor="middle">SOUTHERN CA</text>
                                     </g>
                                 </g>
                             </svg>
@@ -235,8 +290,8 @@
                                 Northern California leads aggressive grassroots organizing against systemic poverty and displacement. From union halls in Oakland and San Francisco to farmworker alliances in the Central Valley, we are fighting for living wages, healthcare, and voting rights.
                             </p>
 
-                            <!-- Dynamic Stats Grid -->
-                            <div id="region-stats-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- Dynamic Regional Hubs Container -->
+                            <div id="region-stats-container" class="mt-6">
                                 <!-- Injected via JavaScript -->
                             </div>
                         </div>
@@ -280,6 +335,220 @@
                             <p class="text-sm text-gray-600">Challenging Christian nationalism and moral hypocrisy with authentic prophetic action.</p>
                         </div>
                     </div>
+                </div>
+            </div>
+
+            <!-- ABOUT MOVEMENT STATEMENT & KEY DOCUMENTS LIBRARY SECTION -->
+            <div id="about-section" class="py-16 bg-gray-50 border-t-4 border-b-4 border-black">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    
+                    <!-- SECTION TITLE HEADER -->
+                    <div class="text-center max-w-3xl mx-auto mb-12">
+                        <span class="bg-black text-white px-3.5 py-1 rounded text-xs font-bold uppercase tracking-widest border border-black">
+                            Statewide Movement Overview & Resources
+                        </span>
+                        <h2 class="text-3xl sm:text-5xl font-black uppercase text-black mt-2">About California Poor People's Campaign</h2>
+                        <p class="text-gray-700 text-base sm:text-lg mt-3">
+                            Building a Third Reconstruction across California to end poverty, systemic racism, ecological devastation, militarism, and the distorted moral narrative.
+                        </p>
+                    </div>
+
+                    <!-- MAIN MOVEMENT STATEMENT & CALL TO ACTION CARD -->
+                    <div class="bg-white p-8 sm:p-10 rounded-2xl border-4 border-black shadow-[8px_8px_0px_#000000] mb-12 space-y-6">
+                        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border-b-2 border-gray-200 pb-6">
+                            <div class="space-y-1">
+                                <span class="text-xs font-bold text-ppc-red uppercase tracking-wider">Official Coordinating Committee Statement</span>
+                                <h3 class="text-2xl sm:text-3xl font-black uppercase text-black">Building The Third Reconstruction</h3>
+                            </div>
+                            <a href="https://actionnetwork.org/forms/join-the-california-poor-peoples-campaign" 
+                               target="_blank" 
+                               rel="noopener noreferrer" 
+                               class="inline-flex items-center gap-2 bg-[#F6DA18] hover:bg-yellow-400 text-black font-extrabold px-6 py-3 rounded-xl border-2 border-black text-sm uppercase tracking-wider transition-all shadow-md flex-shrink-0">
+                                <i class="fas fa-file-signature"></i> Get Involved / Join Form &rarr;
+                            </a>
+                        </div>
+
+                        <div class="prose prose-lg max-w-none text-gray-800 space-y-4 text-base sm:text-lg leading-relaxed">
+                            <p>
+                                We’re excited that you want to learn more about the California Poor People’s Campaign and be involved in our work. Please complete our <a href="https://actionnetwork.org/forms/join-the-california-poor-peoples-campaign" target="_blank" rel="noopener noreferrer" class="text-ppc-red font-bold underline hover:text-black">involvement interest form</a> to let us know how you’re interested in helping us build a Third Reconstruction.
+                            </p>
+
+                            <blockquote class="bg-yellow-50 border-l-4 border-[#F6DA18] p-4 rounded-r-lg my-4 text-gray-900 font-medium italic">
+                                We are moving on Dr. King’s prophetic warning in <a href="https://www.americanrhetoric.com/speeches/mlkatimetobreaksilence.htm" target="_blank" rel="noopener noreferrer" class="text-ppc-red font-bold underline hover:text-black">Beyond Vietnam: A Time to Break Silence</a> that: 
+                                <span class="block text-black font-bold not-italic mt-1">“A nation that continues year after year to spend more money on military defense than on programs of social uplift is approaching spiritual death.”</span>
+                            </blockquote>
+
+                            <p>
+                                We are picking up the unfinished work of the First Reconstruction following slavery and the Second Reconstruction of the Civil Rights Movement, to build a <a href="https://www.poorpeoplescampaign.org/third-reconstruction/" target="_blank" rel="noopener noreferrer" class="text-ppc-red font-bold underline hover:text-black">Third Reconstruction</a> with folks from different geography, identities, affinities, orientations, expressions of faith/spirituality, age, and ability committed to a society whose budget reflects a moral agenda through policies that end poverty — which is the 4th leading cause of death in the US.
+                            </p>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-gray-50 p-6 rounded-xl border-2 border-black mt-4">
+                                <div>
+                                    <h4 class="font-bold text-black uppercase text-sm flex items-center gap-2"><i class="fas fa-bullseye text-ppc-red"></i> Our Targets</h4>
+                                    <p class="text-sm text-gray-700 mt-1">The United States Congress, California State Legislature, and local/federal courts.</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-black uppercase text-sm flex items-center gap-2"><i class="fas fa-flag text-ppc-red"></i> Our Goals</h4>
+                                    <p class="text-sm text-gray-700 mt-1">Amplify the voices of those most directly impacted by interlocking injustices and build power to change policy.</p>
+                                </div>
+                            </div>
+
+                            <p class="text-sm text-gray-600 pt-2">
+                                We’re a state-based national campaign active in more than 30 states. Learn more at our national site <a href="https://www.poorpeoplescampaign.org/" target="_blank" rel="noopener noreferrer" class="text-ppc-red font-bold underline">Poor People’s Campaign: A National Call for Moral Revival (PPC)</a> and review the <a href="https://www.poorpeoplescampaign.org/committee/california/" target="_blank" rel="noopener noreferrer" class="text-ppc-red font-bold underline">CA PPC Call to Action</a>.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 4-COLUMN RESOURCES & DOCUMENTS GRID -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+                        
+                        <!-- KEY DOCS CARD -->
+                        <div class="bg-white p-6 rounded-xl border-3 border-black shadow-[4px_4px_0px_#000000] flex flex-col justify-between">
+                            <div>
+                                <div class="w-10 h-10 rounded-lg bg-black text-[#F6DA18] flex items-center justify-center text-lg font-bold mb-3">
+                                    <i class="fas fa-file-alt"></i>
+                                </div>
+                                <h3 class="text-xl font-bold uppercase text-black mb-3">Key Docs</h3>
+                                <ul class="space-y-2 text-sm">
+                                    <li>
+                                        <a href="https://www.poorpeoplescampaign.org/about/fundamental-principles/" target="_blank" rel="noopener noreferrer" class="text-black font-semibold hover:text-ppc-red flex items-center gap-2">
+                                            <i class="fas fa-chevron-right text-xs text-ppc-red"></i> Fundamental Principles
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="https://www.poorpeoplescampaign.org/about/covenant-of-nonviolence/" target="_blank" rel="noopener noreferrer" class="text-black font-semibold hover:text-ppc-red flex items-center gap-2">
+                                            <i class="fas fa-chevron-right text-xs text-ppc-red"></i> Covenant of Nonviolence
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="https://www.poorpeoplescampaign.org/demands/" target="_blank" rel="noopener noreferrer" class="text-black font-semibold hover:text-ppc-red flex items-center gap-2">
+                                            <i class="fas fa-chevron-right text-xs text-ppc-red"></i> Our Demands
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="https://www.poorpeoplescampaign.org/resource/theomusicology/" target="_blank" rel="noopener noreferrer" class="text-black font-semibold hover:text-ppc-red flex items-center gap-2">
+                                            <i class="fas fa-chevron-right text-xs text-ppc-red"></i> Theomusicology One Pager
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- RESOURCES CARD -->
+                        <div class="bg-white p-6 rounded-xl border-3 border-black shadow-[4px_4px_0px_#000000] flex flex-col justify-between">
+                            <div>
+                                <div class="w-10 h-10 rounded-lg bg-black text-[#F6DA18] flex items-center justify-center text-lg font-bold mb-3">
+                                    <i class="fas fa-book-open"></i>
+                                </div>
+                                <h3 class="text-xl font-bold uppercase text-black mb-3">Resources</h3>
+                                <ul class="space-y-2.5 text-xs sm:text-sm">
+                                    <li>
+                                        <a href="https://www.poorpeoplescampaign.org/resource/fact-sheets-2023/" target="_blank" rel="noopener noreferrer" class="text-black font-semibold hover:text-ppc-red flex items-start gap-1.5">
+                                            <i class="fas fa-chevron-right text-xs text-ppc-red mt-1 flex-shrink-0"></i> <span>PPC National & State Fact Sheets (2023)</span>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="https://www.poorpeoplescampaign.org/resource/press-release-june-2023/" target="_blank" rel="noopener noreferrer" class="text-black font-semibold hover:text-ppc-red flex items-start gap-1.5">
+                                            <i class="fas fa-chevron-right text-xs text-ppc-red mt-1 flex-shrink-0"></i> <span>‘An American Death Sentence’ Press Release</span>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="https://www.poorpeoplescampaign.org/news/press-releases/" target="_blank" rel="noopener noreferrer" class="text-black font-semibold hover:text-ppc-red flex items-start gap-1.5">
+                                            <i class="fas fa-chevron-right text-xs text-ppc-red mt-1 flex-shrink-0"></i> <span>Compilation of Press Releases</span>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="https://www.kairoscenter.org/poverty-4th-leading-cause-of-death/" target="_blank" rel="noopener noreferrer" class="text-black font-semibold hover:text-ppc-red flex items-start gap-1.5">
+                                            <i class="fas fa-chevron-right text-xs text-ppc-red mt-1 flex-shrink-0"></i> <span>Poverty 4th Leading Cause of Death Report</span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- KEY ARTICLES CARD -->
+                        <div class="bg-white p-6 rounded-xl border-3 border-black shadow-[4px_4px_0px_#000000] flex flex-col justify-between">
+                            <div>
+                                <div class="w-10 h-10 rounded-lg bg-black text-[#F6DA18] flex items-center justify-center text-lg font-bold mb-3">
+                                    <i class="fas fa-newspaper"></i>
+                                </div>
+                                <h3 class="text-xl font-bold uppercase text-black mb-3">Key Articles</h3>
+                                <ul class="space-y-3 text-xs sm:text-sm">
+                                    <li>
+                                        <a href="https://kairoscenter.org/policy-briefing-11-the-140-million-is-a-theory-of-change/" target="_blank" rel="noopener noreferrer" class="text-black font-semibold hover:text-ppc-red flex items-start gap-1.5">
+                                            <i class="fas fa-chevron-right text-xs text-ppc-red mt-1 flex-shrink-0"></i> 
+                                            <span>Kairos Center Policy Briefing #11: The “140 Million” is a Theory of Change</span>
+                                        </a>
+                                    </li>
+                                    <li class="pt-2 border-t border-gray-200">
+                                        <span class="text-xs font-bold text-gray-500 uppercase block mb-1">CA PPC Newsletters</span>
+                                        <a href="https://www.poorpeoplescampaign.org/committee/california/" target="_blank" rel="noopener noreferrer" class="text-ppc-red font-bold hover:underline block text-xs">
+                                            &bull; Weekly Newsletter Signup &rarr;
+                                        </a>
+                                        <a href="https://www.poorpeoplescampaign.org/committee/california/" target="_blank" rel="noopener noreferrer" class="text-gray-700 font-semibold hover:underline block text-xs mt-1">
+                                            &bull; Sample Latest Newsletter &rarr;
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- VIDEOS & MULTIMEDIA CARD -->
+                        <div class="bg-white p-6 rounded-xl border-3 border-black shadow-[4px_4px_0px_#000000] flex flex-col justify-between">
+                            <div>
+                                <div class="w-10 h-10 rounded-lg bg-black text-[#F6DA18] flex items-center justify-center text-lg font-bold mb-3">
+                                    <i class="fas fa-video"></i>
+                                </div>
+                                <h3 class="text-xl font-bold uppercase text-black mb-3">Video Library</h3>
+                                
+                                <span class="text-[10px] font-bold uppercase text-ppc-red block mb-1">Short Videos</span>
+                                <ul class="space-y-1.5 text-xs mb-3">
+                                    <li>
+                                        <a href="https://www.youtube.com/watch?v=p4vW7hB1A50" target="_blank" rel="noopener noreferrer" class="text-black font-medium hover:text-ppc-red flex items-center justify-between">
+                                            <span class="truncate">&bull; Dr King Calls for PPC</span>
+                                            <span class="text-[10px] text-gray-500 font-bold ml-1">(2:14)</span>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="https://www.youtube.com/watch?v=7bB_wS4tYF4" target="_blank" rel="noopener noreferrer" class="text-black font-medium hover:text-ppc-red flex items-center justify-between">
+                                            <span class="truncate">&bull; PPC Launch Excerpt</span>
+                                            <span class="text-[10px] text-gray-500 font-bold ml-1">(3:25)</span>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="https://www.youtube.com/watch?v=Q4Y3bZ5_O4M" target="_blank" rel="noopener noreferrer" class="text-black font-medium hover:text-ppc-red flex items-center justify-between">
+                                            <span class="truncate">&bull; Introduction to Affliction</span>
+                                            <span class="text-[10px] text-gray-500 font-bold ml-1">(3:58)</span>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="https://www.youtube.com/watch?v=Xz2QW3S_K6w" target="_blank" rel="noopener noreferrer" class="text-black font-medium hover:text-ppc-red flex items-center justify-between">
+                                            <span class="truncate">&bull; Moral Fusion Movement</span>
+                                            <span class="text-[10px] text-gray-500 font-bold ml-1">(10:25)</span>
+                                        </a>
+                                    </li>
+                                </ul>
+
+                                <span class="text-[10px] font-bold uppercase text-ppc-red block mb-1">Long Format Video</span>
+                                <a href="https://www.youtube.com/watch?v=5U0zV9V2v6w" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-black hover:text-ppc-red block bg-gray-100 p-2 rounded border border-gray-300">
+                                    <i class="fab fa-youtube text-red-600 mr-1"></i> 2017 PPC Launch: The Souls of Poor Folk &rarr;
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- FOOTER SIGNATURE NOTE FROM DOCUMENT -->
+                    <div class="bg-black text-white p-6 rounded-xl border-3 border-black text-center flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div class="text-left">
+                            <p class="font-condensed font-bold text-lg text-[#F6DA18] uppercase">Forward Together, Not One Step Back!</p>
+                            <p class="text-xs text-gray-300">CA PPC Coordinating Committee</p>
+                        </div>
+                        <a href="https://actionnetwork.org/forms/join-the-california-poor-peoples-campaign" target="_blank" rel="noopener noreferrer" class="bg-[#F6DA18] text-black hover:bg-yellow-400 font-bold px-5 py-2.5 rounded-lg text-xs uppercase tracking-wider flex-shrink-0">
+                            Join The Movement &rarr;
+                        </a>
+                    </div>
+
                 </div>
             </div>
 
@@ -353,7 +622,7 @@
                 </div>
 
                 <!-- CALL TO ACTION: 4-STEP "HOW TO GET INVOLVED" BLOCK -->
-                <div class="bg-ppc-black text-white rounded-2xl p-8 lg:p-12 border-4 border-black shadow-[8px_8px_0px_#FFCC00] mb-12">
+                <div class="bg-ppc-black text-white rounded-2xl p-8 lg:p-12 border-4 border-black shadow-[8px_8px_0px_#F6DA18] mb-12">
                     <div class="text-center max-w-3xl mx-auto mb-10">
                         <span class="bg-ppc-yellow text-black px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest border border-black">Take Action Now</span>
                         <h2 class="text-3xl sm:text-5xl font-black uppercase text-ppc-yellow mt-2">How to Get Involved in GOTV 2026</h2>
@@ -444,7 +713,7 @@
                         <button data-sector="all" class="sector-tab-btn active px-4 py-2 text-sm rounded-lg">All Sectors</button>
                         <button data-sector="labor" class="sector-tab-btn px-4 py-2 text-sm rounded-lg"><i class="fas fa-handshake mr-1"></i> Labor</button>
                         <button data-sector="faith" class="sector-tab-btn px-4 py-2 text-sm rounded-lg"><i class="fas fa-church mr-1"></i> Faith</button>
-                        <button data-sector="community" class="sector-tab-btn px-4 py-2 text-sm rounded-lg"><i class="fas fa-users mr-1"></i> Community & Civic</button>
+                        <button data-sector="community" class="sector-tab-btn px-4 py-2 text-sm rounded-lg"><i class="fas fa-users mr-1"></i> Community</button>
                     </div>
 
                     <!-- Search Input & Counter -->
@@ -470,36 +739,7 @@
 
         </section>
 
-        <!-- ========================================== -->
-        <!-- VIEW 4: LEARN / DEMANDS VIEW               -->
-        <!-- ========================================== -->
-        <section id="view-learn" class="app-view hidden">
-            <div class="bg-ppc-black text-white py-12 border-b-6 border-black">
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <h1 class="text-4xl font-black uppercase text-ppc-yellow">Learn & Moral Fact Sheets</h1>
-                    <p class="text-lg text-gray-300">Understanding the data on poverty, low wealth, and voter disenfranchisement in California.</p>
-                </div>
-            </div>
-            <div class="max-w-5xl mx-auto px-4 py-12 space-y-8">
-                <div class="bg-white p-8 rounded-2xl border-3 border-black shadow-[6px_6px_0px_#000000]">
-                    <h2 class="text-2xl font-black uppercase text-black mb-4">Poverty in California: The Real Numbers</h2>
-                    <p class="text-gray-700 leading-relaxed mb-4">
-                        Despite being the 5th largest economy in the world, California suffers from the highest poverty rate in the nation when accounting for housing costs. Over 18 million poor and low-income people live in California—representing nearly 46% of the state's population.
-                    </p>
-                    <ul class="list-disc pl-6 space-y-2 text-gray-700 font-medium">
-                        <li>Over 40% of California children live in poor or low-income households.</li>
-                        <li>Minimum wage has failed to keep pace with housing and basic living costs.</li>
-                        <li>Over 6 million workers in California earn less than a living wage ($25/hr for a family).</li>
-                    </ul>
-                </div>
-                <div class="bg-ppc-yellow p-8 rounded-2xl border-3 border-black shadow-[6px_6px_0px_#000000]">
-                    <h2 class="text-2xl font-black uppercase text-black mb-2">Voter Power of Low-Income Californians</h2>
-                    <p class="text-black leading-relaxed font-medium">
-                        In California, poor and low-wealth eligible voters make up over 30% of the electorate. When poor and low-income voters turn out, they have the power to flip elections and demand living wages, housing security, and climate justice.
-                    </p>
-                </div>
-            </div>
-        </section>
+
 
         <!-- ========================================== -->
         <!-- VIEW 5: TAKE ACTION VIEW                  -->
@@ -508,19 +748,53 @@
             <div class="bg-ppc-red text-white py-12 border-b-6 border-black">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <h1 class="text-4xl font-black uppercase">Take Action</h1>
-                    <p class="text-xl text-yellow-200">Join a local committee, organize your congregation, or become a poll monitor.</p>
+                    <p class="text-xl text-yellow-200">Join statewide meetings, connect with local committees, or train for election protection.</p>
                 </div>
             </div>
             <div class="max-w-5xl mx-auto px-4 py-12 space-y-8">
+                
+                <!-- FEATURED: 4TH WEDNESDAY STATEWIDE ORGANIZING MEETING -->
+                <div class="bg-black text-white p-8 rounded-2xl border-4 border-black shadow-[8px_8px_0px_#F6DA18] relative overflow-hidden">
+                    <div class="absolute -right-8 -bottom-8 opacity-10 text-9xl text-ppc-yellow pointer-events-none">
+                        <i class="fas fa-users font-black"></i>
+                    </div>
+                    <div class="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                        <div class="space-y-3 max-w-2xl">
+                            <div class="inline-flex items-center gap-2 bg-[#F6DA18] text-black px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider">
+                                <i class="fas fa-video text-black"></i> Monthly Virtual Assembly
+                            </div>
+                            <h2 class="text-2xl sm:text-3xl font-black uppercase text-[#F6DA18] tracking-wide">
+                                4th Wednesday Statewide Organizing Meeting
+                            </h2>
+                            <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
+                                Join low-wealth workers, faith leaders, labor partners, and community organizers from across California every 4th Wednesday of the month. Align on statewide campaigns, coordinate GOTV 2026 drives, and build moral power across all 58 counties.
+                            </p>
+                            <div class="flex flex-wrap items-center gap-4 text-xs sm:text-sm font-bold text-gray-200 pt-1">
+                                <span class="flex items-center gap-1.5"><i class="fas fa-calendar-alt text-[#F6DA18]"></i> Every 4th Wednesday</span>
+                                <span class="flex items-center gap-1.5"><i class="fas fa-desktop text-[#F6DA18]"></i> Zoom Video Conference</span>
+                            </div>
+                        </div>
+                        <div class="flex-shrink-0 w-full md:w-auto">
+                            <a href="https://us06web.zoom.us/meeting/register/vimRlo1GTYG2UvLbZLN1Fg" 
+                               target="_blank" 
+                               rel="noopener noreferrer" 
+                               class="inline-flex items-center justify-center gap-2.5 bg-[#F6DA18] hover:bg-yellow-400 text-black font-black px-6 py-4 rounded-xl text-sm uppercase tracking-wider transition-all transform hover:-translate-y-0.5 shadow-lg w-full md:w-auto text-center border-2 border-black">
+                                <i class="fas fa-video text-base"></i> Register on Zoom &rarr;
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ACTION CARDS GRID -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div class="bg-white p-6 rounded-xl border-3 border-black shadow-[4px_4px_0px_#000000]">
                         <h3 class="text-xl font-bold uppercase text-black mb-2"><i class="fas fa-bullhorn text-ppc-red mr-2"></i> Join Local Committee</h3>
-                        <p class="text-sm text-gray-600 mb-4">Connect with organizers in Alameda, Contra Costa, SF, San Mateo, Santa Clara, or North Bay counties.</p>
+                        <p class="text-sm text-gray-600 mb-4">Connect with organizers in Alameda, Contra Costa, SF, San Mateo, Santa Clara, Los Angeles, or Central Valley counties.</p>
                         <button onclick="window.switchTab('directory')" class="bg-black text-white px-4 py-2 rounded font-bold text-xs uppercase">Find Local Partners &rarr;</button>
                     </div>
                     <div class="bg-white p-6 rounded-xl border-3 border-black shadow-[4px_4px_0px_#000000]">
                         <h3 class="text-xl font-bold uppercase text-black mb-2"><i class="fas fa-shield-alt text-ppc-red mr-2"></i> Election Protection</h3>
-                        <p class="text-sm text-gray-600 mb-4">Train to become a nonpartisan poll monitor and protect voters at vote centers on Election Day.</p>
+                        <p class="text-sm text-gray-600 mb-4">Train to become a nonpartisan poll monitor and protect low-wealth voters at vote centers on Election Day.</p>
                         <button onclick="window.switchTab('gotv')" class="bg-ppc-yellow text-black px-4 py-2 rounded font-bold text-xs uppercase">View GOTV Schedule &rarr;</button>
                     </div>
                 </div>
@@ -546,28 +820,7 @@
             </div>
         </section>
 
-        <!-- ========================================== -->
-        <!-- VIEW 7: 3RD RECONSTRUCTION VIEW            -->
-        <!-- ========================================== -->
-        <section id="view-reconstruction" class="app-view hidden">
-            <div class="bg-ppc-yellow text-black py-12 border-b-6 border-black">
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <h1 class="text-4xl font-black uppercase">Third Reconstruction Resolution</h1>
-                    <p class="text-lg text-gray-800 font-medium">A Congressional Resolution to Fully Address Poverty and Low Wages from the Bottom Up.</p>
-                </div>
-            </div>
-            <div class="max-w-5xl mx-auto px-4 py-12 space-y-6">
-                <div class="bg-white p-8 rounded-2xl border-3 border-black shadow-[6px_6px_0px_#000000]">
-                    <h2 class="text-2xl font-black uppercase text-black mb-4">What is the 3rd Reconstruction?</h2>
-                    <p class="text-gray-700 leading-relaxed mb-4">
-                        Following the 1st Reconstruction (Post-Civil War) and 2nd Reconstruction (1960s Civil Rights Movement), the 3rd Reconstruction is an urgent moral and legislative commitment to end poverty and low wealth in America.
-                    </p>
-                    <div class="bg-gray-50 p-4 rounded-lg border-l-4 border-ppc-red font-medium text-sm text-gray-800">
-                        "Real democracy requires economic justice. We must reconstruct our moral agenda and legislative priorities."
-                    </div>
-                </div>
-            </div>
-        </section>
+
 
         <!-- ========================================== -->
         <!-- VIEW 8: DONATE PAGE                        -->
@@ -669,7 +922,7 @@
                     </div>
 
                     <!-- Sustaining Monthly Supporters Section -->
-                    <div class="lg:col-span-12 bg-black text-white p-8 rounded-2xl border-4 border-black shadow-[8px_8px_0px_#FFCC00] mt-4">
+                    <div class="lg:col-span-12 bg-black text-white p-8 rounded-2xl border-4 border-black shadow-[8px_8px_0px_#F6DA18] mt-4">
                         <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border-b-2 border-gray-800 pb-6 mb-6">
                             <div>
                                 <span class="bg-ppc-yellow text-black px-3 py-1 rounded text-xs font-bold uppercase tracking-wider border border-black inline-block mb-2">
@@ -732,7 +985,7 @@
     </main>
 
     <!-- FOOTER SECTION (STRICT ADHERENCE) -->
-    <footer class="bg-[#FFCC00] text-black py-10 border-t-[6px] border-black mt-auto font-condensed">
+    <footer class="bg-[#F6DA18] text-black py-10 border-t-[6px] border-black mt-auto font-condensed">
         <div class="max-w-7xl mx-auto px-4 text-center">
             
             <!-- OFFICIAL CALIFORNIA PPC LOGO RECAP -->
@@ -800,13 +1053,12 @@
             <button onclick="window.closeModal('modal-sitemap')" class="close-modal-btn absolute top-4 right-4 text-2xl font-bold text-black hover:text-ppc-red">&times;</button>
             <h2 class="text-2xl font-black uppercase border-b-2 border-black pb-2 mb-4">Site Map</h2>
             <div class="grid grid-cols-2 gap-4 text-sm font-bold uppercase">
-                <button onclick="window.switchTab('home'); window.closeModal('modal-sitemap');" class="text-left hover:text-ppc-red">&bull; Homepage / About</button>
+                <button onclick="window.switchTab('home'); window.closeModal('modal-sitemap');" class="text-left hover:text-ppc-red">&bull; Home</button>
+                <button onclick="window.switchTab('about'); window.closeModal('modal-sitemap');" class="text-left hover:text-ppc-red">&bull; About Movement</button>
                 <button onclick="window.switchTab('gotv'); window.closeModal('modal-sitemap');" class="text-left hover:text-ppc-red">&bull; GOTV 2026 Resource Hub</button>
-                <button onclick="window.switchTab('directory'); window.closeModal('modal-sitemap');" class="text-left hover:text-ppc-red">&bull; Partner Network</button>
-                <button onclick="window.switchTab('learn'); window.closeModal('modal-sitemap');" class="text-left hover:text-ppc-red">&bull; Learn & Fact Sheets</button>
+                <button onclick="window.switchTab('directory'); window.closeModal('modal-sitemap');" class="text-left hover:text-ppc-red">&bull; Partners</button>
                 <button onclick="window.switchTab('action'); window.closeModal('modal-sitemap');" class="text-left hover:text-ppc-red">&bull; Take Action</button>
                 <button onclick="window.switchTab('press'); window.closeModal('modal-sitemap');" class="text-left hover:text-ppc-red">&bull; Press Center</button>
-                <button onclick="window.switchTab('reconstruction'); window.closeModal('modal-sitemap');" class="text-left hover:text-ppc-red">&bull; 3rd Reconstruction Agenda</button>
                 <a href="https://www.etina.org/checkout/donate?donatePageId=6067b128baa85b54546a503c" target="_blank" rel="noopener noreferrer" class="text-left hover:text-ppc-red flex items-center gap-1">&bull; Donate Portal (etina.org) <i class="fas fa-external-link-alt text-xs"></i></a>
             </div>
         </div>
@@ -825,6 +1077,6 @@
     </div>
 
     <!-- App Script -->
-    <script src="app.js?v=4"></script>
+    <script src="app.js?v=19"></script>
 </body>
 </html>
