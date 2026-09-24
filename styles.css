@@ -1,0 +1,209 @@
+/* 
+ * California Poor People's Campaign - Custom Stylesystem
+ * Brand Palette: Yellow (#FFCC00), Stark Black (#000000), Red (#E31837), Crisp White (#FFFFFF)
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Oswald:wght@500;600;700&family=Bebas+Neue&display=swap');
+
+:root {
+    --ppc-yellow: #FFCC00;
+    --ppc-black: #000000;
+    --ppc-red: #E31837;
+    --ppc-dark: #121212;
+    --ppc-gray-bg: #F8FAFC;
+    --ppc-card-border: #000000;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #FFFFFF;
+    color: #111827;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .font-heading, .font-condensed {
+    font-family: 'Oswald', sans-serif;
+    letter-spacing: 0.02em;
+}
+
+/* High Contrast Navigation Bar */
+.nav-tab-button {
+    position: relative;
+    font-family: 'Oswald', sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.5rem 0.75rem;
+    transition: all 0.2s ease-in-out;
+}
+
+.nav-tab-button:hover {
+    color: var(--ppc-red);
+}
+
+.nav-tab-button.active {
+    color: var(--ppc-red);
+}
+
+.nav-tab-button.active::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background-color: var(--ppc-red);
+    border-radius: 2px;
+}
+
+/* GOTV Highlight Badge */
+.gotv-badge-btn {
+    background-color: var(--ppc-black);
+    color: #FFFFFF;
+    border: 2px solid var(--ppc-black);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+    transition: all 0.2s ease;
+}
+
+.gotv-badge-btn:hover {
+    background-color: var(--ppc-red);
+    border-color: var(--ppc-red);
+    transform: translateY(-1px);
+}
+
+.gotv-badge-btn.active {
+    background-color: var(--ppc-red);
+    border-color: var(--ppc-black);
+    box-shadow: 0 0 0 3px var(--ppc-yellow);
+}
+
+/* Logo Silhouette Graphics */
+.crowd-silhouette {
+    filter: drop-shadow(0px -2px 0px rgba(0,0,0,0.8));
+}
+
+/* SVG California Map Styling */
+.ca-map-svg {
+    width: 100%;
+    height: auto;
+    max-height: 420px;
+    filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.15));
+}
+
+.map-region {
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    stroke: #000000;
+    stroke-width: 2.5px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.map-region-norcal {
+    fill: #FFCC00;
+}
+
+.map-region-socal {
+    fill: #111827;
+}
+
+.map-region:hover {
+    filter: brightness(1.15);
+    stroke-width: 4px;
+}
+
+.map-region.active-region {
+    stroke: #E31837;
+    stroke-width: 5px;
+    filter: drop-shadow(0 0 12px rgba(227, 24, 55, 0.6));
+}
+
+/* Accordion Component */
+.accordion-header {
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.accordion-header:hover {
+    background-color: #F3F4F6;
+}
+
+.accordion-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s cubic-bezier(0, 1, 0, 1), opacity 0.3s ease;
+    opacity: 0;
+}
+
+.accordion-item.active .accordion-body {
+    max-height: 3000px;
+    opacity: 1;
+    transition: max-height 0.4s cubic-bezier(1, 0, 1, 0), opacity 0.3s ease;
+}
+
+.accordion-item.active .accordion-icon {
+    transform: rotate(180deg);
+}
+
+/* Directory Partner Cards */
+.partner-card {
+    border: 3px solid #000000;
+    box-shadow: 4px 4px 0px #000000;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.partner-card:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 7px 7px 0px #000000;
+}
+
+/* Directory Tab Button */
+.sector-tab-btn {
+    border: 2px solid #000000;
+    font-family: 'Oswald', sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    transition: all 0.2s ease;
+}
+
+.sector-tab-btn.active {
+    background-color: var(--ppc-yellow);
+    color: #000000;
+    box-shadow: 3px 3px 0px #000000;
+}
+
+.sector-tab-btn:not(.active) {
+    background-color: #FFFFFF;
+    color: #374151;
+}
+
+.sector-tab-btn:not(.active):hover {
+    background-color: #F3F4F6;
+    color: #000000;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+}
+::-webkit-scrollbar-track {
+    background: #F1F1F1;
+}
+::-webkit-scrollbar-thumb {
+    background: #000000;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #E31837;
+}
+
+/* Print / Accessibility helper */
+@media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
