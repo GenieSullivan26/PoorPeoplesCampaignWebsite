@@ -1306,17 +1306,13 @@ window.switchTab = function(tabId, updateHash = true) {
     views.forEach(v => v.classList.add('hidden'));
 
     // Show target view section
-    if (tabId === 'about') {
+    // Show target view section
+    const targetView = document.getElementById(`view-${tabId}`);
+    if (targetView) {
+        targetView.classList.remove('hidden');
+    } else {
         const homeView = document.getElementById('view-home');
         if (homeView) homeView.classList.remove('hidden');
-    } else {
-        const targetView = document.getElementById(`view-${tabId}`);
-        if (targetView) {
-            targetView.classList.remove('hidden');
-        } else {
-            const homeView = document.getElementById('view-home');
-            if (homeView) homeView.classList.remove('hidden');
-        }
     }
 
     // Update active nav button styles
@@ -1337,17 +1333,8 @@ window.switchTab = function(tabId, updateHash = true) {
         window.location.hash = tabId;
     }
 
-    // Scroll to top or about section
-    if (tabId === 'about') {
-        const aboutSec = document.getElementById('about-section');
-        if (aboutSec) {
-            aboutSec.scrollIntoView({ behavior: 'smooth' });
-        } else {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-    } else {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+    // Scroll to top
+    window.scrollTo({ top: 0, behavior: 'smooth' });
 };
 
 // Global Region Selector
