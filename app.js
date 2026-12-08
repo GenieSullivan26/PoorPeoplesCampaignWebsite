@@ -783,34 +783,57 @@ window.copyEmailAddress = function(event, triggerEl) {
     return false;
 };
 
+// Helper: Jump to Partner Directory pre-filtered by hub/city
+window.exploreHubPartners = function(searchTerm) {
+    window.switchTab('directory');
+    const searchInput = document.getElementById('directory-search-input');
+    if (searchInput) {
+        searchInput.value = searchTerm;
+        state.directorySearchQuery = searchTerm.toLowerCase().trim();
+        state.currentSector = 'all';
+        const tabButtons = document.querySelectorAll('.sector-tab-btn');
+        tabButtons.forEach(b => {
+            b.classList.toggle('active', b.getAttribute('data-sector') === 'all');
+        });
+        filterAndRenderDirectory();
+    }
+};
+
 // Global Region Selector
 window.selectRegion = function(regionKey) {
     state.selectedRegion = regionKey;
     const regionData = caRegionsInfo[regionKey];
 
+    const mapGroup = document.getElementById('ca-map-group');
     const norcalPath = document.getElementById('map-path-norcal');
     const socalPath = document.getElementById('map-path-socal');
     const norcalBtn = document.getElementById('btn-region-norcal');
     const socalBtn = document.getElementById('btn-region-socal');
+    const mapActiveCounties = document.getElementById('map-active-counties');
+    const countyPill = document.getElementById('region-county-pill');
+
+    if (mapGroup) {
+        mapGroup.classList.toggle('is-norcal', regionKey === 'norcal');
+        mapGroup.classList.toggle('is-socal', regionKey === 'socal');
+    }
 
     if (norcalPath && socalPath) {
-        if (regionKey === 'norcal') {
-            norcalPath.classList.add('active-region');
-            socalPath.classList.remove('active-region');
-        } else {
-            socalPath.classList.add('active-region');
-            norcalPath.classList.remove('active-region');
-        }
+        norcalPath.classList.toggle('active-region', regionKey === 'norcal');
+        socalPath.classList.toggle('active-region', regionKey === 'socal');
     }
 
     if (norcalBtn && socalBtn) {
-        if (regionKey === 'norcal') {
-            norcalBtn.className = "px-5 py-2.5 font-condensed font-bold uppercase text-base rounded-lg bg-ppc-yellow text-black border-2 border-black shadow-md transition-all";
-            socalBtn.className = "px-5 py-2.5 font-condensed font-bold uppercase text-base rounded-lg bg-gray-100 text-gray-700 border-2 border-gray-300 hover:bg-gray-200 transition-all";
-        } else {
-            socalBtn.className = "px-5 py-2.5 font-condensed font-bold uppercase text-base rounded-lg bg-ppc-yellow text-black border-2 border-black shadow-md transition-all";
-            norcalBtn.className = "px-5 py-2.5 font-condensed font-bold uppercase text-base rounded-lg bg-gray-100 text-gray-700 border-2 border-gray-300 hover:bg-gray-200 transition-all";
-        }
+        norcalBtn.classList.toggle('active', regionKey === 'norcal');
+        norcalBtn.setAttribute('aria-selected', regionKey === 'norcal' ? 'true' : 'false');
+        socalBtn.classList.toggle('active', regionKey === 'socal');
+        socalBtn.setAttribute('aria-selected', regionKey === 'socal' ? 'true' : 'false');
+    }
+
+    if (mapActiveCounties) {
+        mapActiveCounties.textContent = `${regionData.countiesCount} Counties`;
+    }
+    if (countyPill) {
+        countyPill.textContent = `${regionData.countiesCount} Counties • ${regionData.activeHubs.length} Hubs`;
     }
 
     // Update Region Card Text
@@ -823,17 +846,84 @@ window.selectRegion = function(regionKey) {
     if (taglineEl) taglineEl.textContent = regionData.tagline;
     if (descEl) descEl.textContent = regionData.description;
 
+    const priorities = regionData.stats.keyPriorities.split(',').map(p => p.trim());
+    const hubSearchMap = {
+        "San Francisco / Bay Area": "San Francisco",
+        "Sacramento": "Sacramento",
+        "Santa Rosa / North Bay": "Santa Rosa",
+        "Stockton / Central Valley": "Statewide",
+        "Eureka": "Statewide",
+        "Downtown Los Angeles": "Los Angeles",
+        "San Bernardino / Inland Empire": "Southern",
+        "Santa Ana / Orange County": "Orange",
+        "San Diego": "Southern"
+    };
+
+    const primaryAction = regionKey === 'socal'
+        ? {
+            label: "LA Regional Meeting (Zoom)",
+            url: "https://us06web.zoom.us/meeting/register/iWe_RojNT5qBYOGHcEM7zw",
+            icon: "fas fa-video"
+          }
+        : {
+            label: "4th Wed Statewide Meeting",
+            url: "https://us06web.zoom.us/meeting/register/vimRlo1GTYG2UvLbZLN1Fg",
+            icon: "fas fa-video"
+          };
+
     if (statsContainer) {
         statsContainer.innerHTML = `
-            <div class="bg-black text-white p-6 rounded-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-2 border-black shadow-[4px_4px_0px_#F6DA18]">
+            <div class="space-y-6">
+                <!-- Key Regional Priorities -->
                 <div>
-                    <span class="text-xs text-ppc-yellow font-bold uppercase tracking-wider block mb-1">Organizing Hubs</span>
-                    <span class="text-base font-semibold leading-relaxed">${regionData.activeHubs.join(' • ')}</span>
+                    <h4 class="font-condensed text-xs font-bold uppercase tracking-widest text-gray-500 mb-2.5">Key Regional Priorities</h4>
+                    <div class="flex flex-wrap gap-2">
+                        ${priorities.map(priority => `
+                            <span class="bg-gray-100 text-black border border-black/25 px-3 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wide">
+                                ${priority}
+                            </span>
+                        `).join('')}
+                    </div>
                 </div>
-                <button onclick="window.switchTab('directory')" class="bg-ppc-yellow text-black hover:bg-yellow-400 font-bold px-5 py-3 rounded-lg text-xs uppercase tracking-wider transition-all whitespace-nowrap flex-shrink-0 flex items-center gap-2 border border-black shadow-sm">
-                    <span>Explore Partners</span>
-                    <i class="fas fa-arrow-right text-xs"></i>
-                </button>
+
+                <!-- Interactive Organizing Hubs -->
+                <div>
+                    <div class="flex items-center justify-between mb-2.5">
+                        <h4 class="font-condensed text-xs font-bold uppercase tracking-widest text-gray-500">Active Organizing Hubs</h4>
+                        <span class="text-[11px] text-gray-500">Click a hub to view local partners</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        ${regionData.activeHubs.map(hub => {
+                            const query = hubSearchMap[hub] || hub;
+                            return `
+                                <button type="button" onclick="window.exploreHubPartners('${query}')" class="group text-left bg-gray-50 hover:bg-[#F6DA18] text-black border-2 border-black px-3.5 py-2.5 rounded-xl transition-all flex items-center justify-between gap-2 shadow-[2px_2px_0px_#000000] hover:translate-y-[-1px]">
+                                    <span class="font-bold text-sm flex items-center gap-2">
+                                        <i class="fas fa-map-pin text-ppc-red group-hover:text-black text-xs"></i>
+                                        <span>${hub}</span>
+                                    </span>
+                                    <i class="fas fa-arrow-right text-xs opacity-50 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all"></i>
+                                </button>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+
+                <!-- Regional Action Bar -->
+                <div class="bg-black text-white p-4 sm:p-5 rounded-xl border-2 border-black flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-4">
+                    <a href="${primaryAction.url}" target="_blank" rel="noopener noreferrer" class="bg-[#F6DA18] text-black hover:bg-yellow-400 font-condensed font-bold px-5 py-3 rounded-lg text-sm uppercase tracking-wider transition-all flex items-center justify-center gap-2 border border-black">
+                        <i class="${primaryAction.icon}"></i>
+                        <span>${primaryAction.label}</span>
+                    </a>
+                    <div class="flex items-center gap-2.5">
+                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSessrEVcQ6LBPzL4BGWK660s-9ZYW_uIfW_aYmbfRygMnjHlA/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="flex-1 sm:flex-none bg-white/10 hover:bg-white/20 text-white font-condensed font-bold px-4 py-3 rounded-lg text-xs uppercase tracking-wider transition-all text-center border border-white/20">
+                            Join CA PPC
+                        </a>
+                        <button type="button" onclick="window.switchTab('directory')" class="flex-1 sm:flex-none bg-white text-black hover:bg-gray-100 font-condensed font-bold px-4 py-3 rounded-lg text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-1.5">
+                            <span>All Partners</span>
+                            <i class="fas fa-arrow-right text-[10px]"></i>
+                        </button>
+                    </div>
+                </div>
             </div>
         `;
     }

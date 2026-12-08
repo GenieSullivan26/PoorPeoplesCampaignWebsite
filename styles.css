@@ -176,40 +176,96 @@ body.has-solid-header .site-header {
     filter: drop-shadow(0px -2px 0px rgba(0,0,0,0.8));
 }
 
-/* SVG California Map Styling */
+/* Editorial Segmented Region Toggle */
+.region-toggle-btn {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.55rem 1.15rem;
+    border-radius: 0.5rem;
+    color: #D1D5DB;
+    background-color: transparent;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.region-toggle-btn:hover {
+    color: #FFFFFF;
+}
+
+.region-toggle-btn.active {
+    background-color: #F6DA18;
+    color: #000000;
+}
+
+/* Editorial Dark-Atlas California SVG Map */
 .ca-map-svg {
     width: 100%;
     height: auto;
-    max-height: 420px;
-    filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.15));
+    max-height: 430px;
 }
 
 .map-region {
     cursor: pointer;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    stroke: #000000;
-    stroke-width: 2.5px;
-    stroke-linecap: round;
+    fill: #262626;
+    stroke: #525252;
+    stroke-width: 1.75px;
     stroke-linejoin: round;
-}
-
-.map-region-norcal {
-    fill: #F6DA18;
-}
-
-.map-region-socal {
-    fill: #111827;
+    transition: fill 0.25s ease, stroke 0.25s ease, filter 0.25s ease;
 }
 
 .map-region:hover {
-    filter: brightness(1.15);
-    stroke-width: 4px;
+    fill: #3A3A3A;
+    stroke: #F6DA18;
 }
 
 .map-region.active-region {
-    stroke: #E31837;
-    stroke-width: 5px;
-    filter: drop-shadow(0 0 12px rgba(227, 24, 55, 0.6));
+    fill: #F6DA18;
+    stroke: #000000;
+    stroke-width: 2.25px;
+}
+
+.map-region.active-region:hover {
+    fill: #F6DA18;
+}
+
+.map-city-label {
+    font-family: 'Oswald', sans-serif;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.map-label-light {
+    fill: #E5E7EB;
+}
+
+.map-pin-norcal,
+.map-pin-socal {
+    fill: #FFFFFF;
+    stroke: #000000;
+    stroke-width: 1.5;
+    transition: fill 0.25s ease;
+}
+
+.map-label-norcal,
+.map-label-socal {
+    fill: #9CA3AF;
+    transition: fill 0.25s ease;
+}
+
+#ca-map-group.is-norcal .map-pin-norcal,
+#ca-map-group.is-socal .map-pin-socal {
+    fill: #000000;
+    stroke: #FFFFFF;
+}
+
+#ca-map-group.is-norcal .map-label-norcal,
+#ca-map-group.is-socal .map-label-socal {
+    fill: #000000;
 }
 
 /* Accordion Component */
