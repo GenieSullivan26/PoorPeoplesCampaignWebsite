@@ -4,7 +4,7 @@
  * Style Guide Fonts: Open Sans ExtraBold & Raleway Heavy (Titles in ALL CAPS), Open Sans (Paragraphs)
  */
 
-@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Raleway:wght@700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Oswald:wght@500;600;700&family=Raleway:wght@700;800;900&display=swap');
 
 :root {
     --ppc-yellow: #F6DA18;
@@ -24,11 +24,18 @@ body {
     overflow-x: hidden;
 }
 
-h1, h2, h3, h4, .font-heading, .font-condensed {
+h1, h2, h3, h4, .font-heading {
     font-family: 'Open Sans', 'Raleway', sans-serif;
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.02em;
+}
+
+.font-condensed {
+    font-family: 'Oswald', 'Open Sans', sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
 }
 
 .font-raleway {
@@ -37,47 +44,79 @@ h1, h2, h3, h4, .font-heading, .font-condensed {
     text-transform: uppercase;
 }
 
-/* High Contrast Navigation Bar */
+/* Transparent Overlay Header & Solid Scroll Transition */
+.site-header {
+    background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.88) 0%,
+        rgba(0, 0, 0, 0.62) 68%,
+        rgba(0, 0, 0, 0) 100%
+    );
+}
+
+.site-header.scrolled {
+    background: rgba(0, 0, 0, 0.94);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+body.has-solid-header #main-content {
+    padding-top: 5.25rem;
+}
+
+@media (min-width: 1024px) {
+    body.has-solid-header #main-content {
+        padding-top: 7.75rem;
+    }
+}
+
+/* Condensed Yellow Editorial Navigation Links */
 .nav-tab-button {
     position: relative;
     font-family: 'Oswald', sans-serif;
     font-weight: 700;
+    font-size: 1.15rem;
+    line-height: 1.2;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
-    padding: 0.25rem 0.5rem;
-    color: #000000;
-    transition: all 0.2s ease-in-out;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+    padding: 0.25rem 0.15rem;
+    color: #F6DA18;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.75);
+    transition: color 0.2s ease-in-out;
+}
+
+.nav-tab-button::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background-color: #F6DA18;
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.2s ease-in-out;
 }
 
 .nav-tab-button:hover {
-    color: var(--ppc-red);
+    color: #FFFFFF;
+}
+
+.nav-tab-button:hover::after {
+    transform: scaleX(1);
+    background-color: #FFFFFF;
 }
 
 .nav-tab-button.active {
-    color: var(--ppc-red);
+    color: #FFFFFF;
 }
 
 .nav-tab-button.active::after {
-    content: '';
-    position: absolute;
-    bottom: -9px;
-    left: 0;
-    right: 0;
-    height: 3px;
-    background-color: var(--ppc-red);
-    border-radius: 0;
-}
-
-.nav-tab-button.donate-link {
-    color: var(--ppc-red) !important;
-    background-color: rgba(227, 24, 55, 0.15);
-    padding: 0.15rem 0.6rem;
-    border-radius: 0.25rem;
-    transition: all 0.2s ease;
-}
-
-.nav-tab-button.donate-link:hover {
-    background-color: rgba(227, 24, 55, 0.3);
+    transform: scaleX(1);
+    background-color: #F6DA18;
 }
 
 /* Logo Silhouette Graphics */

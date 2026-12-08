@@ -700,6 +700,9 @@ window.switchTab = function(tabId, updateHash = true) {
         }
     });
 
+    // Update header state for home vs. sub-views
+    updateHeaderState();
+
     // Update Hash URL
     if (updateHash) {
         window.location.hash = tabId;
@@ -708,6 +711,23 @@ window.switchTab = function(tabId, updateHash = true) {
     // Scroll to top
     window.scrollTo({ top: 0, behavior: 'smooth' });
 };
+
+function updateHeaderState() {
+    const header = document.getElementById('site-header');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const isMenuOpen = mobileMenu && !mobileMenu.classList.contains('hidden');
+    const isSubView = state.currentTab !== 'home';
+
+    document.body.classList.toggle('has-solid-header', isSubView);
+
+    if (header) {
+        if (isSubView || window.scrollY > 30 || isMenuOpen) {
+            header.classList.add('scrolled');
+        } else {
+            header.classList.remove('scrolled');
+        }
+    }
+}
 
 // Global Region Selector
 window.selectRegion = function(regionKey) {
@@ -821,8 +841,12 @@ function initNavigation() {
                 mobileMenu.classList.add('hidden');
                 mobileMenuBtn.setAttribute('aria-expanded', 'false');
             }
+            updateHeaderState();
         });
     }
+
+    window.addEventListener('scroll', updateHeaderState, { passive: true });
+    updateHeaderState();
 
     window.addEventListener('hashchange', () => {
         const hash = window.location.hash.replace('#', '');
@@ -839,6 +863,7 @@ function closeMobileMenu() {
         mobileMenu.classList.add('hidden');
         if (mobileMenuBtn) mobileMenuBtn.setAttribute('aria-expanded', 'false');
     }
+    updateHeaderState();
 }
 
 function handleInitialRoute() {
