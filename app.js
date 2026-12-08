@@ -791,6 +791,23 @@ window.toggleAccordion = function(headerEl) {
     }
 };
 
+// About Page: Foundations of the Movement 5-Tab Switcher
+window.switchAboutDocTab = function(tabKey) {
+    const tabs = document.querySelectorAll('.about-doc-tab');
+    const panels = document.querySelectorAll('.about-doc-panel');
+
+    tabs.forEach(tab => {
+        const isActive = tab.getAttribute('data-doc-tab') === tabKey;
+        tab.classList.toggle('active', isActive);
+        tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
+    });
+
+    panels.forEach(panel => {
+        const isMatch = panel.id === `about-doc-${tabKey}`;
+        panel.classList.toggle('hidden', !isMatch);
+    });
+};
+
 // Global Modal Controller
 window.openModal = function(modalId) {
     const modal = document.getElementById(modalId);

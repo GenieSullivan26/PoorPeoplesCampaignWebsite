@@ -42,7 +42,7 @@
     </script>
     
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="styles.css?v=29">
+    <link rel="stylesheet" href="styles.css?v=30">
 </head>
 <body class="bg-white text-gray-900 flex flex-col min-h-screen">
 
@@ -409,6 +409,346 @@
                         </div>
                     </div>
 
+                    <!-- FOUNDATIONS OF THE MOVEMENT: INTERACTIVE 5-DOCUMENT SHOWCASE -->
+                    <div class="mb-12">
+                        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
+                            <div>
+                                <span class="text-xs font-bold text-ppc-red uppercase tracking-widest">National Moral Framework</span>
+                                <h3 class="text-2xl sm:text-4xl font-black uppercase text-black mt-1">Principles, Demands &amp; Moral Agenda</h3>
+                                <p class="text-gray-700 text-sm sm:text-base mt-1.5 max-w-2xl">
+                                    Explore the five foundational documents guiding the Poor People’s Campaign: A National Call for Moral Revival.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- 5-Tab Segmented Switcher -->
+                        <div class="bg-black p-2 rounded-2xl border-3 border-black shadow-[6px_6px_0px_#000000] mb-6 flex flex-wrap gap-1.5" role="tablist" aria-label="Foundational Campaign Documents">
+                            <button type="button" role="tab" aria-selected="true" aria-controls="about-doc-principles" data-doc-tab="principles" onclick="window.switchAboutDocTab('principles')" class="about-doc-tab active flex-1">
+                                <i class="fas fa-compass" aria-hidden="true"></i><span>Our Principles</span>
+                            </button>
+                            <button type="button" role="tab" aria-selected="false" aria-controls="about-doc-demands" data-doc-tab="demands" onclick="window.switchAboutDocTab('demands')" class="about-doc-tab flex-1">
+                                <i class="fas fa-bullhorn" aria-hidden="true"></i><span>Our Demands</span>
+                            </button>
+                            <button type="button" role="tab" aria-selected="false" aria-controls="about-doc-covenant" data-doc-tab="covenant" onclick="window.switchAboutDocTab('covenant')" class="about-doc-tab flex-1">
+                                <i class="fas fa-dove" aria-hidden="true"></i><span>Covenant of Nonviolence</span>
+                            </button>
+                            <button type="button" role="tab" aria-selected="false" aria-controls="about-doc-jubilee" data-doc-tab="jubilee" onclick="window.switchAboutDocTab('jubilee')" class="about-doc-tab flex-1">
+                                <i class="fas fa-balance-scale" aria-hidden="true"></i><span>Jubilee Platform</span>
+                            </button>
+                            <button type="button" role="tab" aria-selected="false" aria-controls="about-doc-priorities" data-doc-tab="priorities" onclick="window.switchAboutDocTab('priorities')" class="about-doc-tab flex-1">
+                                <i class="fas fa-list-ol" aria-hidden="true"></i><span>14 Policy Priorities</span>
+                            </button>
+                        </div>
+
+                        <!-- PANEL 1: OUR PRINCIPLES -->
+                        <div id="about-doc-principles" role="tabpanel" class="about-doc-panel bg-white rounded-2xl border-4 border-black shadow-[8px_8px_0px_#000000] p-6 sm:p-8">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b-2 border-black pb-5 mb-6">
+                                <div>
+                                    <span class="inline-block bg-black text-[#F6DA18] text-[11px] font-condensed font-bold uppercase tracking-widest px-2.5 py-0.5 rounded mb-1.5">10 Fundamental Principles</span>
+                                    <h4 class="text-2xl sm:text-3xl font-black uppercase text-black">Our Fundamental Principles</h4>
+                                </div>
+                                <a href="https://www.poorpeoplescampaign.org/about/our-principles/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-black text-[#F6DA18] hover:bg-[#F6DA18] hover:text-black border-2 border-black font-condensed font-bold text-xs uppercase tracking-wider px-4 py-2.5 rounded-lg transition-colors self-start sm:self-auto">
+                                    Read Official Page <i class="fas fa-external-link-alt text-[10px]"></i>
+                                </a>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="bg-gray-50 p-4 rounded-xl border-2 border-black flex items-start gap-3.5">
+                                    <span class="w-8 h-8 rounded-lg bg-black text-[#F6DA18] font-condensed font-bold text-sm flex items-center justify-center flex-shrink-0">01</span>
+                                    <p class="text-sm text-gray-800 leading-relaxed"><strong class="text-black">Moral Revival:</strong> Rooted in a moral analysis based on our deepest religious and constitutional values that demand justice for all to save the heart and soul of our democracy.</p>
+                                </div>
+                                <div class="bg-gray-50 p-4 rounded-xl border-2 border-black flex items-start gap-3.5">
+                                    <span class="w-8 h-8 rounded-lg bg-black text-[#F6DA18] font-condensed font-bold text-sm flex items-center justify-center flex-shrink-0">02</span>
+                                    <p class="text-sm text-gray-800 leading-relaxed"><strong class="text-black">Leadership of the Most Impacted:</strong> Lifting up and deepening the leadership of those most affected by systemic racism, poverty, the war economy, and ecological devastation, building unity across lines of division.</p>
+                                </div>
+                                <div class="bg-gray-50 p-4 rounded-xl border-2 border-black flex items-start gap-3.5">
+                                    <span class="w-8 h-8 rounded-lg bg-black text-[#F6DA18] font-condensed font-bold text-sm flex items-center justify-center flex-shrink-0">03</span>
+                                    <p class="text-sm text-gray-800 leading-relaxed"><strong class="text-black">War Economy to Peace Economy:</strong> Dismantling unjust criminalization systems that exploit poor communities and communities of color and transforming the “War Economy” into a “Peace Economy” that values all humanity.</p>
+                                </div>
+                                <div class="bg-gray-50 p-4 rounded-xl border-2 border-black flex items-start gap-3.5">
+                                    <span class="w-8 h-8 rounded-lg bg-black text-[#F6DA18] font-condensed font-bold text-sm flex items-center justify-center flex-shrink-0">04</span>
+                                    <p class="text-sm text-gray-800 leading-relaxed"><strong class="text-black">Equal Protection Under the Law:</strong> We believe that equal protection under the law is non-negotiable for every person.</p>
+                                </div>
+                                <div class="bg-gray-50 p-4 rounded-xl border-2 border-black flex items-start gap-3.5">
+                                    <span class="w-8 h-8 rounded-lg bg-black text-[#F6DA18] font-condensed font-bold text-sm flex items-center justify-center flex-shrink-0">05</span>
+                                    <p class="text-sm text-gray-800 leading-relaxed"><strong class="text-black">Abundance Over Scarcity:</strong> People should not live in or die from poverty in the richest nation ever to exist. Blaming the poor and claiming a lack of resources are false narratives used to perpetuate exploitation.</p>
+                                </div>
+                                <div class="bg-gray-50 p-4 rounded-xl border-2 border-black flex items-start gap-3.5">
+                                    <span class="w-8 h-8 rounded-lg bg-black text-[#F6DA18] font-condensed font-bold text-sm flex items-center justify-center flex-shrink-0">06</span>
+                                    <p class="text-sm text-gray-800 leading-relaxed"><strong class="text-black">Exposing Systemic Racism:</strong> Naming, detailing, and exposing empirically, morally, and spiritually the centrality of systemic racism and white supremacy in maintaining economic oppression.</p>
+                                </div>
+                                <div class="bg-gray-50 p-4 rounded-xl border-2 border-black flex items-start gap-3.5">
+                                    <span class="w-8 h-8 rounded-lg bg-black text-[#F6DA18] font-condensed font-bold text-sm flex items-center justify-center flex-shrink-0">07</span>
+                                    <p class="text-sm text-gray-800 leading-relaxed"><strong class="text-black">True Moral Center:</strong> Challenging religious nationalism by insisting our primary moral issues are how society treats the poor, those on the margins, women, LGBTQIA2S+ folks, workers, immigrants, the disabled, and the sick.</p>
+                                </div>
+                                <div class="bg-gray-50 p-4 rounded-xl border-2 border-black flex items-start gap-3.5">
+                                    <span class="w-8 h-8 rounded-lg bg-black text-[#F6DA18] font-condensed font-bold text-sm flex items-center justify-center flex-shrink-0">08</span>
+                                    <p class="text-sm text-gray-800 leading-relaxed"><strong class="text-black">State &amp; Local Power From Below:</strong> Building people power and state-based movements to transform political, economic, and moral structures from the bottom up.</p>
+                                </div>
+                                <div class="bg-gray-50 p-4 rounded-xl border-2 border-black flex items-start gap-3.5">
+                                    <span class="w-8 h-8 rounded-lg bg-black text-[#F6DA18] font-condensed font-bold text-sm flex items-center justify-center flex-shrink-0">09</span>
+                                    <p class="text-sm text-gray-800 leading-relaxed"><strong class="text-black">Strictly Non-Partisan:</strong> No elected officials or candidates take the stage or serve on State Organizing Committees. This is not about left vs. right, Democrat vs. Republican, but right vs. wrong.</p>
+                                </div>
+                                <div class="bg-gray-50 p-4 rounded-xl border-2 border-black flex items-start gap-3.5">
+                                    <span class="w-8 h-8 rounded-lg bg-black text-[#F6DA18] font-condensed font-bold text-sm flex items-center justify-center flex-shrink-0">10</span>
+                                    <p class="text-sm text-gray-800 leading-relaxed"><strong class="text-black">Sustained Nonviolent Direct Action:</strong> Shifting the moral narrative by coming together across issues and geography in disciplined nonviolent action. Violent tactics or actions will not be tolerated.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- PANEL 2: OUR DEMANDS -->
+                        <div id="about-doc-demands" role="tabpanel" class="about-doc-panel hidden bg-white rounded-2xl border-4 border-black shadow-[8px_8px_0px_#000000] p-6 sm:p-8">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b-2 border-black pb-5 mb-6">
+                                <div>
+                                    <span class="inline-block bg-black text-[#F6DA18] text-[11px] font-condensed font-bold uppercase tracking-widest px-2.5 py-0.5 rounded mb-1.5">Declaration of Fundamental Rights</span>
+                                    <h4 class="text-2xl sm:text-3xl font-black uppercase text-black">A Moral Agenda Based on Fundamental Rights</h4>
+                                </div>
+                                <a href="https://www.poorpeoplescampaign.org/about/our-demands/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-black text-[#F6DA18] hover:bg-[#F6DA18] hover:text-black border-2 border-black font-condensed font-bold text-xs uppercase tracking-wider px-4 py-2.5 rounded-lg transition-colors self-start sm:self-auto">
+                                    Read Full Demands <i class="fas fa-external-link-alt text-[10px]"></i>
+                                </a>
+                            </div>
+
+                            <!-- Empirical Callout Strip -->
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+                                <div class="bg-black text-white p-4 rounded-xl border-2 border-black">
+                                    <div class="font-condensed text-3xl font-black text-[#F6DA18]">140 MILLION</div>
+                                    <p class="text-xs text-gray-300 mt-1">Poor and low-income people in the U.S. (43.3% of the population under the Supplemental Poverty Measure).</p>
+                                </div>
+                                <div class="bg-black text-white p-4 rounded-xl border-2 border-black">
+                                    <div class="font-condensed text-3xl font-black text-[#F6DA18]">53&cent; vs. 15&cent;</div>
+                                    <p class="text-xs text-gray-300 mt-1">53&cent; of every federal discretionary dollar goes to the military compared to just 15&cent; for anti-poverty programs.</p>
+                                </div>
+                                <div class="bg-black text-white p-4 rounded-xl border-2 border-black">
+                                    <div class="font-condensed text-3xl font-black text-[#F6DA18]">250,000+ / YR</div>
+                                    <p class="text-xs text-gray-300 mt-1">People who die every year in the United States from poverty and related anti-poor policies.</p>
+                                </div>
+                            </div>
+
+                            <!-- 5 Demand Pillars -->
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="bg-gray-50 p-5 rounded-xl border-2 border-black">
+                                    <h5 class="font-condensed text-lg font-black uppercase text-black flex items-center gap-2 mb-2">
+                                        <span class="w-2.5 h-2.5 rounded-full bg-ppc-red"></span> Systemic Racism &amp; Democracy
+                                    </h5>
+                                    <p class="text-sm text-gray-700 leading-relaxed">
+                                        Immediate full restoration and expansion of the Voting Rights Act, ending racist gerrymandering, automatic &amp; same-day voter registration, Election Day as a holiday, voting rights for currently and formerly incarcerated people, D.C. statehood, a clear &amp; just pathway to citizenship for immigrants, and full tribal sovereignty for First Nations &amp; Native peoples.
+                                    </p>
+                                </div>
+                                <div class="bg-gray-50 p-5 rounded-xl border-2 border-black">
+                                    <h5 class="font-condensed text-lg font-black uppercase text-black flex items-center gap-2 mb-2">
+                                        <span class="w-2.5 h-2.5 rounded-full bg-ppc-red"></span> Poverty &amp; Inequality
+                                    </h5>
+                                    <p class="text-sm text-gray-700 leading-relaxed">
+                                        Federal and state living wage laws, guaranteed annual incomes, full employment, union rights, fully funded SNAP/CHIP/HEAP, equitable desegregated public schools, free public college and student debt relief, single-payer universal healthcare, expanded public housing, ending mass incarceration, and updating poverty standards to reflect real living costs.
+                                    </p>
+                                </div>
+                                <div class="bg-gray-50 p-5 rounded-xl border-2 border-black">
+                                    <h5 class="font-condensed text-lg font-black uppercase text-black flex items-center gap-2 mb-2">
+                                        <span class="w-2.5 h-2.5 rounded-full bg-ppc-red"></span> Ecological Devastation
+                                    </h5>
+                                    <p class="text-sm text-gray-700 leading-relaxed">
+                                        100% clean, renewable energy with a public green jobs transition, fully funded public water and sanitation utilities (ending water shut-offs), bans on fracking, mountaintop removal, coal ash ponds, offshore drilling, and new fossil fuel pipelines, plus holding extractive industries financially liable for cleanup.
+                                    </p>
+                                </div>
+                                <div class="bg-gray-50 p-5 rounded-xl border-2 border-black">
+                                    <h5 class="font-condensed text-lg font-black uppercase text-black flex items-center gap-2 mb-2">
+                                        <span class="w-2.5 h-2.5 rounded-full bg-ppc-red"></span> War Economy &amp; Militarism
+                                    </h5>
+                                    <p class="text-sm text-gray-700 leading-relaxed">
+                                        End military aggression and war-budget privatization, reallocate Pentagon funding toward human security (education, healthcare, green infrastructure, and a strong public VA), ban assault weapons, demilitarize local police and the U.S.–Mexico border, and prioritize immigrant family reunification.
+                                    </p>
+                                </div>
+                                <div class="md:col-span-2 bg-[#F6DA18]/25 p-5 rounded-xl border-2 border-black">
+                                    <h5 class="font-condensed text-lg font-black uppercase text-black flex items-center gap-2 mb-1.5">
+                                        <span class="w-2.5 h-2.5 rounded-full bg-black"></span> National Morality &amp; Constitutional Commitment
+                                    </h5>
+                                    <p class="text-sm text-gray-800 leading-relaxed">
+                                        We demand that all public policies and budgets be grounded in the five core commitments of the U.S. Constitution: <strong>Establishing Justice</strong>, <strong>Ensuring Domestic Tranquility</strong>, <strong>Providing for the Common Defense</strong>, <strong>Promoting the General Welfare</strong>, and <strong>Securing the Blessings of Liberty</strong>.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- PANEL 3: COVENANT OF NONVIOLENCE -->
+                        <div id="about-doc-covenant" role="tabpanel" class="about-doc-panel hidden bg-white rounded-2xl border-4 border-black shadow-[8px_8px_0px_#000000] p-6 sm:p-8">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b-2 border-black pb-5 mb-6">
+                                <div>
+                                    <span class="inline-block bg-black text-[#F6DA18] text-[11px] font-condensed font-bold uppercase tracking-widest px-2.5 py-0.5 rounded mb-1.5">Philosophy, Practice &amp; Discipline</span>
+                                    <h4 class="text-2xl sm:text-3xl font-black uppercase text-black">Covenant of Nonviolence</h4>
+                                </div>
+                                <a href="https://www.poorpeoplescampaign.org/covenant-of-nonviolence/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-black text-[#F6DA18] hover:bg-[#F6DA18] hover:text-black border-2 border-black font-condensed font-bold text-xs uppercase tracking-wider px-4 py-2.5 rounded-lg transition-colors self-start sm:self-auto">
+                                    Read Full Covenant <i class="fas fa-external-link-alt text-[10px]"></i>
+                                </a>
+                            </div>
+
+                            <p class="text-sm sm:text-base text-gray-700 leading-relaxed mb-6">
+                                Drawing on historic nonviolent social movements, the Poor People’s Campaign believes nonviolent struggle has the power to end interlocking injustices, shift the narrative from individual shame to systemic root causes, and transform society. At all our activities, events, and actions, we uphold seven core commitments:
+                            </p>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                                <div class="bg-gray-50 p-4 rounded-xl border-2 border-black">
+                                    <h5 class="font-condensed text-base font-black uppercase text-black mb-1"><span class="text-ppc-red mr-1.5">1.</span> I will act with respect towards all.</h5>
+                                    <p class="text-sm text-gray-700">Nonviolence is a way of life for courageous people—active resistance requiring presence of mind, dignity, and moral commitment.</p>
+                                </div>
+                                <div class="bg-gray-50 p-4 rounded-xl border-2 border-black">
+                                    <h5 class="font-condensed text-base font-black uppercase text-black mb-1"><span class="text-ppc-red mr-1.5">2.</span> I will speak truth to power.</h5>
+                                    <p class="text-sm text-gray-700">Confront those who disagree with our position using grace, intelligence, truth, and compassion while never compromising our principles.</p>
+                                </div>
+                                <div class="bg-gray-50 p-4 rounded-xl border-2 border-black">
+                                    <h5 class="font-condensed text-base font-black uppercase text-black mb-1"><span class="text-ppc-red mr-1.5">3.</span> I will seek to defeat injustice, not people.</h5>
+                                    <p class="text-sm text-gray-700">Recognize that we are all impacted by systemic root causes; do not humiliate opponents, but call forth the good in them and society.</p>
+                                </div>
+                                <div class="bg-gray-50 p-4 rounded-xl border-2 border-black">
+                                    <h5 class="font-condensed text-base font-black uppercase text-black mb-1"><span class="text-ppc-red mr-1.5">4.</span> I will accept the consequences of my actions for justice.</h5>
+                                    <p class="text-sm text-gray-700">Do not retaliate or respond violently even to acts of violence; do not resist arrest, use hostile language or insults, carry weapons, or make threats.</p>
+                                </div>
+                                <div class="bg-gray-50 p-4 rounded-xl border-2 border-black">
+                                    <h5 class="font-condensed text-base font-black uppercase text-black mb-1"><span class="text-ppc-red mr-1.5">5.</span> I will walk in love.</h5>
+                                    <p class="text-sm text-gray-700">Resist violence of body and spirit with active, generous love. Face masks for health and safety are welcome while remaining open to share our story.</p>
+                                </div>
+                                <div class="bg-gray-50 p-4 rounded-xl border-2 border-black">
+                                    <h5 class="font-condensed text-base font-black uppercase text-black mb-1"><span class="text-ppc-red mr-1.5">6.</span> I believe the universe is on the side of justice.</h5>
+                                    <p class="text-sm text-gray-700">Nonviolence is rooted in the conviction that justice will ultimately win against injustice and history moves us in that direction.</p>
+                                </div>
+                                <div class="md:col-span-2 bg-gray-50 p-4 rounded-xl border-2 border-black">
+                                    <h5 class="font-condensed text-base font-black uppercase text-black mb-1"><span class="text-ppc-red mr-1.5">7.</span> I am committed to a movement, not a moment.</h5>
+                                    <p class="text-sm text-gray-700">Act in community to build fusion unity across race, ethnicity, class, sexual orientation, immigration status, gender, and gender identity—prioritizing the leadership of those most impacted.</p>
+                                </div>
+                            </div>
+
+                            <div class="bg-black text-white p-5 rounded-xl border-2 border-black text-sm leading-relaxed">
+                                <span class="text-[#F6DA18] font-condensed font-bold uppercase tracking-wider block mb-1">Our Soulforce Commitment</span>
+                                “In committing to these principles, I will tap into a power and soulforce that exists within each of us. I will be firmly grounded in nonviolence as a philosophy, practice, and moral and spiritual discipline—embodying courage, inclusion, justice, truth, and love for all.”
+                            </div>
+                        </div>
+
+                        <!-- PANEL 4: JUBILEE PLATFORM -->
+                        <div id="about-doc-jubilee" role="tabpanel" class="about-doc-panel hidden bg-white rounded-2xl border-4 border-black shadow-[8px_8px_0px_#000000] p-6 sm:p-8">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b-2 border-black pb-5 mb-6">
+                                <div>
+                                    <span class="inline-block bg-black text-[#F6DA18] text-[11px] font-condensed font-bold uppercase tracking-widest px-2.5 py-0.5 rounded mb-1.5">A Moral Policy Agenda to Heal &amp; Transform America</span>
+                                    <h4 class="text-2xl sm:text-3xl font-black uppercase text-black">The Poor People’s Jubilee Platform</h4>
+                                </div>
+                                <a href="https://www.poorpeoplescampaign.org/about/jubilee-platform/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-black text-[#F6DA18] hover:bg-[#F6DA18] hover:text-black border-2 border-black font-condensed font-bold text-xs uppercase tracking-wider px-4 py-2.5 rounded-lg transition-colors self-start sm:self-auto">
+                                    Read Full Platform <i class="fas fa-external-link-alt text-[10px]"></i>
+                                </a>
+                            </div>
+
+                            <!-- 5 Guiding Principles Strip -->
+                            <div class="bg-[#F6DA18]/25 border-2 border-black rounded-xl p-4 mb-6">
+                                <span class="font-condensed text-xs font-bold uppercase tracking-widest text-black block mb-2.5">Five Guiding Principles of Jubilee</span>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="bg-white text-black border border-black px-3 py-1 rounded-lg text-xs font-bold">1. Moral revolution of values</span>
+                                    <span class="bg-white text-black border border-black px-3 py-1 rounded-lg text-xs font-bold">2. Everybody in, nobody out</span>
+                                    <span class="bg-white text-black border border-black px-3 py-1 rounded-lg text-xs font-bold">3. Lift from the bottom, everybody rises</span>
+                                    <span class="bg-white text-black border border-black px-3 py-1 rounded-lg text-xs font-bold">4. Prioritize leadership of the most impacted</span>
+                                    <span class="bg-white text-black border border-black px-3 py-1 rounded-lg text-xs font-bold">5. Debts that cannot be paid must be relieved</span>
+                                </div>
+                            </div>
+
+                            <!-- 5 Constitutional Parts -->
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="bg-gray-50 p-5 rounded-xl border-2 border-black">
+                                    <span class="text-[11px] font-condensed font-bold uppercase tracking-widest text-ppc-red">Part I</span>
+                                    <h5 class="font-condensed text-lg font-black uppercase text-black mb-2">Establish Justice &amp; End Systemic Racism</h5>
+                                    <p class="text-sm text-gray-700 leading-relaxed">Restore the Voting Rights Act &amp; D.C. statehood; honor Indigenous treaty rights; demilitarize police &amp; end cash bail with a National Truth Commission; move immigration out of DHS &amp; end detention profiteering; ban unelected emergency financial managers; invest in desegregated public schools, free public college, and student debt relief.</p>
+                                </div>
+                                <div class="bg-gray-50 p-5 rounded-xl border-2 border-black">
+                                    <span class="text-[11px] font-condensed font-bold uppercase tracking-widest text-ppc-red">Part II</span>
+                                    <h5 class="font-condensed text-lg font-black uppercase text-black mb-2">Promote the General Welfare</h5>
+                                    <p class="text-sm text-gray-700 leading-relaxed">Update the official poverty measure to reflect real costs of living; establish a universal guaranteed adequate income ($2,000/mo adults, $1,000/mo children, plus care income); redefine welfare as a right (repeal TANF, expand SNAP/EITC/CTC); strengthen Social Security, SSI &amp; SSDI; and launch a Housing First program to end homelessness.</p>
+                                </div>
+                                <div class="bg-gray-50 p-5 rounded-xl border-2 border-black">
+                                    <span class="text-[11px] font-condensed font-bold uppercase tracking-widest text-ppc-red">Part III</span>
+                                    <h5 class="font-condensed text-lg font-black uppercase text-black mb-2">Ensure Domestic Tranquility</h5>
+                                    <p class="text-sm text-gray-700 leading-relaxed">Adopt U6 unemployment standards &amp; expanded UI; raise the minimum wage to $15/hr scaling to a real housing wage with paid leave &amp; equal pay; launch the <strong>Jubilee Jobs Program</strong> (Community Care Corps, Green Jobs Corps, Housing First, Together We Thrive, Jubilee Arts &amp; Justice Corps, Universal Tech Corps); and guarantee union rights for all workers.</p>
+                                </div>
+                                <div class="bg-gray-50 p-5 rounded-xl border-2 border-black">
+                                    <span class="text-[11px] font-condensed font-bold uppercase tracking-widest text-ppc-red">Part IV</span>
+                                    <h5 class="font-condensed text-lg font-black uppercase text-black mb-2">Secure the Blessings of Liberty</h5>
+                                    <p class="text-sm text-gray-700 leading-relaxed">Universal single-payer healthcare for all; reopen closed rural &amp; low-income hospitals; end medical debt; guarantee affordable public water &amp; utilities with a shut-off moratorium; declare a climate emergency with 100% renewable energy; expand Green Jobs Corps; and hold fossil fuel &amp; extractive industries financially accountable.</p>
+                                </div>
+                                <div class="md:col-span-2 bg-gray-50 p-5 rounded-xl border-2 border-black">
+                                    <span class="text-[11px] font-condensed font-bold uppercase tracking-widest text-ppc-red">Part V</span>
+                                    <h5 class="font-condensed text-lg font-black uppercase text-black mb-2">Provide for the Common Defense: Reprioritizing Our Resources</h5>
+                                    <p class="text-sm text-gray-700 leading-relaxed">Cut $350 billion from the military budget to invest in human security and diplomacy; demilitarize communities &amp; borders; enact fair taxation on ultra-millionaires, billionaires, and corporations (raising ~$8.9T over 10 years); relieve crushing household and municipal debts; end crisis profiteering; and establish Baby Bonds to close the racial wealth divide.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- PANEL 5: 14 POLICY PRIORITIES -->
+                        <div id="about-doc-priorities" role="tabpanel" class="about-doc-panel hidden bg-white rounded-2xl border-4 border-black shadow-[8px_8px_0px_#000000] p-6 sm:p-8">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b-2 border-black pb-5 mb-6">
+                                <div>
+                                    <span class="inline-block bg-black text-[#F6DA18] text-[11px] font-condensed font-bold uppercase tracking-widest px-2.5 py-0.5 rounded mb-1.5">Moral &amp; Economic Legislative Agenda</span>
+                                    <h4 class="text-2xl sm:text-3xl font-black uppercase text-black">14 Policy &amp; Legislative Priorities to Heal the Nation</h4>
+                                </div>
+                                <a href="https://www.poorpeoplescampaign.org/resource/policy-and-legislative-priorities/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-black text-[#F6DA18] hover:bg-[#F6DA18] hover:text-black border-2 border-black font-condensed font-bold text-xs uppercase tracking-wider px-4 py-2.5 rounded-lg transition-colors self-start sm:self-auto">
+                                    View Policy Resource <i class="fas fa-external-link-alt text-[10px]"></i>
+                                </a>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                                <div class="bg-gray-50 p-3.5 rounded-xl border-2 border-black flex items-start gap-3">
+                                    <span class="w-7 h-7 rounded bg-black text-[#F6DA18] font-condensed font-bold text-xs flex items-center justify-center flex-shrink-0">01</span>
+                                    <span class="text-sm font-semibold text-gray-900">Enact comprehensive, free, and just public health &amp; economic relief with direct payments to the poor.</span>
+                                </div>
+                                <div class="bg-gray-50 p-3.5 rounded-xl border-2 border-black flex items-start gap-3">
+                                    <span class="w-7 h-7 rounded bg-black text-[#F6DA18] font-condensed font-bold text-xs flex items-center justify-center flex-shrink-0">02</span>
+                                    <span class="text-sm font-semibold text-gray-900">Guarantee quality health care for all, regardless of income or any pre-existing conditions.</span>
+                                </div>
+                                <div class="bg-gray-50 p-3.5 rounded-xl border-2 border-black flex items-start gap-3">
+                                    <span class="w-7 h-7 rounded bg-black text-[#F6DA18] font-condensed font-bold text-xs flex items-center justify-center flex-shrink-0">03</span>
+                                    <span class="text-sm font-semibold text-gray-900">Raise the federal minimum wage to $15/hour immediately and move toward a real living housing wage.</span>
+                                </div>
+                                <div class="bg-gray-50 p-3.5 rounded-xl border-2 border-black flex items-start gap-3">
+                                    <span class="w-7 h-7 rounded bg-black text-[#F6DA18] font-condensed font-bold text-xs flex items-center justify-center flex-shrink-0">04</span>
+                                    <span class="text-sm font-semibold text-gray-900">Update the official poverty measure to accurately reflect the real cost of living and basic needs.</span>
+                                </div>
+                                <div class="bg-gray-50 p-3.5 rounded-xl border-2 border-black flex items-start gap-3">
+                                    <span class="w-7 h-7 rounded bg-black text-[#F6DA18] font-condensed font-bold text-xs flex items-center justify-center flex-shrink-0">05</span>
+                                    <span class="text-sm font-semibold text-gray-900">Guarantee quality, safe, and affordable housing for all and end homelessness.</span>
+                                </div>
+                                <div class="bg-gray-50 p-3.5 rounded-xl border-2 border-black flex items-start gap-3">
+                                    <span class="w-7 h-7 rounded bg-black text-[#F6DA18] font-condensed font-bold text-xs flex items-center justify-center flex-shrink-0">06</span>
+                                    <span class="text-sm font-semibold text-gray-900">Enact a federal jobs program investing in infrastructure, public institutions, climate resilience, and energy efficiency in poor communities.</span>
+                                </div>
+                                <div class="bg-gray-50 p-3.5 rounded-xl border-2 border-black flex items-start gap-3">
+                                    <span class="w-7 h-7 rounded bg-black text-[#F6DA18] font-condensed font-bold text-xs flex items-center justify-center flex-shrink-0">07</span>
+                                    <span class="text-sm font-semibold text-gray-900">Protect and expand voting rights and civil rights across every state.</span>
+                                </div>
+                                <div class="bg-gray-50 p-3.5 rounded-xl border-2 border-black flex items-start gap-3">
+                                    <span class="w-7 h-7 rounded bg-black text-[#F6DA18] font-condensed font-bold text-xs flex items-center justify-center flex-shrink-0">08</span>
+                                    <span class="text-sm font-semibold text-gray-900">Guarantee safe, quality, and equitable public education with protections against re-segregation.</span>
+                                </div>
+                                <div class="bg-gray-50 p-3.5 rounded-xl border-2 border-black flex items-start gap-3">
+                                    <span class="w-7 h-7 rounded bg-black text-[#F6DA18] font-condensed font-bold text-xs flex items-center justify-center flex-shrink-0">09</span>
+                                    <span class="text-sm font-semibold text-gray-900">Pass comprehensive and just immigration reform that protects families and workers.</span>
+                                </div>
+                                <div class="bg-gray-50 p-3.5 rounded-xl border-2 border-black flex items-start gap-3">
+                                    <span class="w-7 h-7 rounded bg-black text-[#F6DA18] font-condensed font-bold text-xs flex items-center justify-center flex-shrink-0">10</span>
+                                    <span class="text-sm font-semibold text-gray-900">Ensure and honor all constitutional, treaty, land, and sovereignty rights of Indigenous peoples.</span>
+                                </div>
+                                <div class="bg-gray-50 p-3.5 rounded-xl border-2 border-black flex items-start gap-3">
+                                    <span class="w-7 h-7 rounded bg-black text-[#F6DA18] font-condensed font-bold text-xs flex items-center justify-center flex-shrink-0">11</span>
+                                    <span class="text-sm font-semibold text-gray-900">Enact fair taxes on corporations and the ultra-wealthy alongside targeted tax credits for working families.</span>
+                                </div>
+                                <div class="bg-gray-50 p-3.5 rounded-xl border-2 border-black flex items-start gap-3">
+                                    <span class="w-7 h-7 rounded bg-black text-[#F6DA18] font-condensed font-bold text-xs flex items-center justify-center flex-shrink-0">12</span>
+                                    <span class="text-sm font-semibold text-gray-900">Use the power of executive orders to deliver immediate relief to poor and low-income communities.</span>
+                                </div>
+                                <div class="bg-gray-50 p-3.5 rounded-xl border-2 border-black flex items-start gap-3">
+                                    <span class="w-7 h-7 rounded bg-black text-[#F6DA18] font-condensed font-bold text-xs flex items-center justify-center flex-shrink-0">13</span>
+                                    <span class="text-sm font-semibold text-gray-900">Redirect the bloated Pentagon budget toward human needs as genuine matters of national security.</span>
+                                </div>
+                                <div class="bg-gray-50 p-3.5 rounded-xl border-2 border-black flex items-start gap-3">
+                                    <span class="w-7 h-7 rounded bg-black text-[#F6DA18] font-condensed font-bold text-xs flex items-center justify-center flex-shrink-0">14</span>
+                                    <span class="text-sm font-semibold text-gray-900">Work with the Poor People’s Campaign to establish a permanent Presidential Council advocating for this bold agenda.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
                     <!-- 4-COLUMN RESOURCES & DOCUMENTS GRID -->
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
                         
@@ -421,18 +761,28 @@
                                 <h3 class="text-xl font-bold uppercase text-black mb-3">Key Docs</h3>
                                 <ul class="space-y-2 text-sm">
                                     <li>
-                                        <a href="https://www.poorpeoplescampaign.org/about/fundamental-principles/" target="_blank" rel="noopener noreferrer" class="text-black font-semibold hover:text-ppc-red flex items-center gap-2">
-                                            <i class="fas fa-chevron-right text-xs text-ppc-red"></i> Fundamental Principles
+                                        <a href="https://www.poorpeoplescampaign.org/about/our-principles/" target="_blank" rel="noopener noreferrer" class="text-black font-semibold hover:text-ppc-red flex items-center gap-2">
+                                            <i class="fas fa-chevron-right text-xs text-ppc-red"></i> Our Principles
                                         </a>
                                     </li>
                                     <li>
-                                        <a href="https://www.poorpeoplescampaign.org/about/covenant-of-nonviolence/" target="_blank" rel="noopener noreferrer" class="text-black font-semibold hover:text-ppc-red flex items-center gap-2">
+                                        <a href="https://www.poorpeoplescampaign.org/about/our-demands/" target="_blank" rel="noopener noreferrer" class="text-black font-semibold hover:text-ppc-red flex items-center gap-2">
+                                            <i class="fas fa-chevron-right text-xs text-ppc-red"></i> Our Demands
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="https://www.poorpeoplescampaign.org/covenant-of-nonviolence/" target="_blank" rel="noopener noreferrer" class="text-black font-semibold hover:text-ppc-red flex items-center gap-2">
                                             <i class="fas fa-chevron-right text-xs text-ppc-red"></i> Covenant of Nonviolence
                                         </a>
                                     </li>
                                     <li>
-                                        <a href="https://www.poorpeoplescampaign.org/demands/" target="_blank" rel="noopener noreferrer" class="text-black font-semibold hover:text-ppc-red flex items-center gap-2">
-                                            <i class="fas fa-chevron-right text-xs text-ppc-red"></i> Our Demands
+                                        <a href="https://www.poorpeoplescampaign.org/about/jubilee-platform/" target="_blank" rel="noopener noreferrer" class="text-black font-semibold hover:text-ppc-red flex items-center gap-2">
+                                            <i class="fas fa-chevron-right text-xs text-ppc-red"></i> Jubilee Platform
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="https://www.poorpeoplescampaign.org/resource/policy-and-legislative-priorities/" target="_blank" rel="noopener noreferrer" class="text-black font-semibold hover:text-ppc-red flex items-center gap-2">
+                                            <i class="fas fa-chevron-right text-xs text-ppc-red"></i> 14 Policy Priorities
                                         </a>
                                     </li>
                                     <li>
@@ -1131,7 +1481,7 @@
     </div>
 
     <!-- App Script -->
-    <script src="app.js?v=28"></script>
+    <script src="app.js?v=29"></script>
     <script>
         function googleTranslateElementInit() {
             if (window.google && window.google.translate) {

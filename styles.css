@@ -344,3 +344,36 @@ html.a11y-reduce-motion ::after {
 html.a11y-grayscale {
     filter: grayscale(100%);
 }
+
+/* About Page: Foundations of the Movement Tab Bar */
+.about-doc-tab {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 0.65rem 1.05rem;
+    border-radius: 0.65rem;
+    color: #E5E7EB;
+    background-color: transparent;
+    border: 2px solid transparent;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    white-space: nowrap;
+}
+
+.about-doc-tab:hover {
+    color: #F6DA18;
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.about-doc-tab.active {
+    background-color: #F6DA18;
+    color: #000000;
+    border-color: #000000;
+}
+
