@@ -725,6 +725,64 @@ function updateHeaderState() {
     }
 }
 
+let clipboardToastTimer = null;
+
+window.copyEmailAddress = function(event, triggerEl) {
+    if (event) event.preventDefault();
+    const email = (triggerEl && triggerEl.getAttribute('data-email')) || 'california@poorpeoplescampaign.org';
+
+    const showFeedback = () => {
+        if (triggerEl) {
+            const icon = triggerEl.querySelector('i');
+            if (icon) {
+                icon.classList.remove('fa-envelope');
+                icon.classList.add('fa-check');
+                setTimeout(() => {
+                    icon.classList.remove('fa-check');
+                    icon.classList.add('fa-envelope');
+                }, 2000);
+            }
+        }
+
+        const toast = document.getElementById('clipboard-toast');
+        const toastText = document.getElementById('clipboard-toast-text');
+        if (toast) {
+            if (toastText) toastText.textContent = `Copied ${email} to clipboard!`;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            if (clipboardToastTimer) clearTimeout(clipboardToastTimer);
+            clipboardToastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 2600);
+        }
+    };
+
+    const fallbackCopy = () => {
+        const textarea = document.createElement('textarea');
+        textarea.value = email;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+            document.execCommand('copy');
+        } finally {
+            document.body.removeChild(textarea);
+        }
+        showFeedback();
+    };
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(showFeedback).catch(fallbackCopy);
+    } else {
+        fallbackCopy();
+    }
+
+    return false;
+};
+
 // Global Region Selector
 window.selectRegion = function(regionKey) {
     state.selectedRegion = regionKey;
