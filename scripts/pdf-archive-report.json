@@ -1,0 +1,16 @@
+{
+  "totalEntries": 201,
+  "pdfsDownloaded": 201,
+  "newlyDownloaded": 39,
+  "cachedExisting": 162,
+  "compressedFilesReplaced": 201,
+  "excerptsExtracted": 201,
+  "beforeBytes": 449654876,
+  "afterBytes": 68153669,
+  "beforeMB": 428.82,
+  "afterMB": 65.0,
+  "savingsPercent": 84.8,
+  "over100MB": false,
+  "noPdfPosts": [],
+  "failedPdfs": []
+}

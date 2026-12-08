@@ -904,7 +904,7 @@ async function initPressArchive() {
     }
 
     try {
-        const res = await fetch('src/data/california-updates.json?v=1');
+        const res = await fetch('src/data/california-updates.json?v=2');
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
         pressState.allUpdates = Array.isArray(data) ? data : [];
@@ -927,6 +927,22 @@ async function initPressArchive() {
             `;
         }
     }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            window.closePressReader();
+        }
+    });
+}
+
+function getPressItemTargetUrl(item) {
+    return item.localPdfUrl || item.url || '#';
+}
+
+function formatPdfSize(sizeKB) {
+    if (!sizeKB) return '';
+    if (sizeKB >= 1024) return `${(sizeKB / 1024).toFixed(1)} MB PDF`;
+    return `${sizeKB} KB PDF`;
 }
 
 function renderPressFeatured() {
@@ -935,12 +951,17 @@ function renderPressFeatured() {
 
     const latest = pressState.allUpdates[0];
     const excerpt = getPressFallbackExcerpt(latest);
+    const targetUrl = getPressItemTargetUrl(latest);
+    const hasLocalPdf = Boolean(latest.localPdfUrl);
+    const ctaLabel = hasLocalPdf ? 'Read Newsletter' : 'Read Update';
+    const sizeLabel = formatPdfSize(latest.pdfSizeKB);
 
     container.innerHTML = `
         <article class="bg-white rounded-2xl border-4 border-black shadow-[8px_8px_0px_#000000] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
-            <div class="lg:col-span-5 min-h-[220px] lg:min-h-[280px] border-b-4 lg:border-b-0 lg:border-r-4 border-black">
+            <a href="${escapeHtml(targetUrl)}" target="_blank" rel="noopener noreferrer" onclick="return window.openPressReader(event, 0)"
+               class="lg:col-span-5 min-h-[220px] lg:min-h-[280px] border-b-4 lg:border-b-0 lg:border-r-4 border-black block">
                 ${getPressVisualMarkup(latest, true)}
-            </div>
+            </a>
             <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between gap-5">
                 <div>
                     <div class="flex flex-wrap items-center gap-2.5 mb-3">
@@ -950,9 +971,10 @@ function renderPressFeatured() {
                         <span class="bg-black text-white font-condensed font-bold text-xs uppercase tracking-wider px-3 py-1 rounded">
                             <i class="far fa-calendar-alt text-[#F6DA18] mr-1.5" aria-hidden="true"></i>${escapeHtml(latest.displayDate || latest.date)}
                         </span>
+                        ${sizeLabel ? `<span class="bg-gray-100 text-black border border-black font-condensed font-bold text-xs uppercase tracking-wider px-2.5 py-1 rounded"><i class="fas fa-file-pdf text-ppc-red mr-1" aria-hidden="true"></i>${escapeHtml(sizeLabel)}</span>` : ''}
                     </div>
                     <h2 class="text-2xl sm:text-4xl font-black uppercase text-black leading-tight">
-                        <a href="${escapeHtml(latest.url)}" target="_blank" rel="noopener noreferrer" class="hover:text-ppc-red transition-colors">
+                        <a href="${escapeHtml(targetUrl)}" target="_blank" rel="noopener noreferrer" onclick="return window.openPressReader(event, 0)" class="hover:text-ppc-red transition-colors">
                             ${escapeHtml(latest.title)}
                         </a>
                     </h2>
@@ -963,13 +985,22 @@ function renderPressFeatured() {
 
                 <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t-2 border-gray-200">
                     <span class="text-xs font-bold uppercase tracking-wider text-gray-500">
-                        <i class="fas fa-newspaper text-ppc-red mr-1" aria-hidden="true"></i> ${escapeHtml(latest.category || 'Newsletter')} &bull; California PPC
+                        <i class="fas fa-newspaper text-ppc-red mr-1" aria-hidden="true"></i> ${escapeHtml(latest.category || 'Newsletter')} &bull; Hosted on CA PPC
                     </span>
-                    <a href="${escapeHtml(latest.url)}" target="_blank" rel="noopener noreferrer"
-                       class="inline-flex items-center gap-2 bg-[#F6DA18] hover:bg-yellow-400 text-black font-condensed font-bold text-base uppercase tracking-wider px-6 py-3 rounded-xl border-2 border-black shadow-[4px_4px_0px_#000000] hover:translate-y-[-1px] transition-all">
-                        <span>Read Update</span>
-                        <i class="fas fa-arrow-right text-sm" aria-hidden="true"></i>
-                    </a>
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        ${hasLocalPdf ? `
+                            <a href="${escapeHtml(targetUrl)}" download
+                               class="inline-flex items-center gap-2 bg-gray-100 hover:bg-gray-200 text-black font-condensed font-bold text-sm uppercase tracking-wider px-4 py-3 rounded-xl border-2 border-black transition-colors">
+                                <i class="fas fa-download text-xs" aria-hidden="true"></i>
+                                <span>Download</span>
+                            </a>
+                        ` : ''}
+                        <a href="${escapeHtml(targetUrl)}" target="_blank" rel="noopener noreferrer" onclick="return window.openPressReader(event, 0)"
+                           class="inline-flex items-center gap-2 bg-[#F6DA18] hover:bg-yellow-400 text-black font-condensed font-bold text-base uppercase tracking-wider px-6 py-3 rounded-xl border-2 border-black shadow-[4px_4px_0px_#000000] hover:translate-y-[-1px] transition-all">
+                            <span>${ctaLabel}</span>
+                            <i class="fas fa-arrow-right text-sm" aria-hidden="true"></i>
+                        </a>
+                    </div>
                 </div>
             </div>
         </article>
@@ -1000,13 +1031,15 @@ function renderPressYearPills() {
 }
 
 function getFilteredPressUpdates() {
-    return pressState.allUpdates.filter(item => {
-        const matchesYear = pressState.selectedYear === 'all' || (item.date || '').startsWith(pressState.selectedYear);
-        if (!matchesYear) return false;
-        if (!pressState.searchQuery) return true;
-        const haystack = `${item.title} ${item.displayDate} ${item.date} ${item.excerpt} ${item.category}`.toLowerCase();
-        return haystack.includes(pressState.searchQuery);
-    });
+    return pressState.allUpdates
+        .map((item, globalIndex) => ({ item, globalIndex }))
+        .filter(({ item }) => {
+            const matchesYear = pressState.selectedYear === 'all' || (item.date || '').startsWith(pressState.selectedYear);
+            if (!matchesYear) return false;
+            if (!pressState.searchQuery) return true;
+            const haystack = `${item.title} ${item.displayDate} ${item.date} ${item.excerpt} ${item.category}`.toLowerCase();
+            return haystack.includes(pressState.searchQuery);
+        });
 }
 
 function renderPressArchive() {
@@ -1048,10 +1081,16 @@ function renderPressArchive() {
         return;
     }
 
-    grid.innerHTML = pageItems.map(item => `
+    grid.innerHTML = pageItems.map(({ item, globalIndex }) => {
+        const targetUrl = getPressItemTargetUrl(item);
+        const hasLocalPdf = Boolean(item.localPdfUrl);
+        const ctaLabel = hasLocalPdf ? 'Read Newsletter' : 'Read Update';
+        const sizeLabel = formatPdfSize(item.pdfSizeKB);
+
+        return `
         <article class="bg-white rounded-2xl border-3 border-black shadow-[6px_6px_0px_#000000] hover:translate-y-[-2px] transition-all overflow-hidden flex flex-col justify-between group">
             <div>
-                <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="block h-44 border-b-3 border-black overflow-hidden">
+                <a href="${escapeHtml(targetUrl)}" target="_blank" rel="noopener noreferrer" onclick="return window.openPressReader(event, ${globalIndex})" class="block h-44 border-b-3 border-black overflow-hidden">
                     ${getPressVisualMarkup(item, false)}
                 </a>
                 <div class="p-5">
@@ -1059,10 +1098,10 @@ function renderPressArchive() {
                         <span class="inline-flex items-center gap-1.5 bg-black text-[#F6DA18] font-condensed font-bold text-[11px] uppercase tracking-wider px-2.5 py-1 rounded">
                             <i class="far fa-calendar-alt" aria-hidden="true"></i>${escapeHtml(item.displayDate || item.date)}
                         </span>
-                        <span class="text-[11px] font-bold uppercase tracking-wider text-ppc-red">${escapeHtml(item.category || 'Update')}</span>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-ppc-red">${escapeHtml(sizeLabel || item.category || 'Update')}</span>
                     </div>
                     <h3 class="font-condensed text-xl font-black uppercase text-black leading-snug group-hover:text-ppc-red transition-colors">
-                        <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">
+                        <a href="${escapeHtml(targetUrl)}" target="_blank" rel="noopener noreferrer" onclick="return window.openPressReader(event, ${globalIndex})">
                             ${escapeHtml(item.title)}
                         </a>
                     </h3>
@@ -1072,17 +1111,91 @@ function renderPressArchive() {
                 </div>
             </div>
             <div class="px-5 pb-5 pt-2">
-                <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer"
+                <a href="${escapeHtml(targetUrl)}" target="_blank" rel="noopener noreferrer" onclick="return window.openPressReader(event, ${globalIndex})"
                    class="inline-flex items-center justify-between w-full bg-gray-100 group-hover:bg-[#F6DA18] text-black font-condensed font-bold text-sm uppercase tracking-wider px-4 py-2.5 rounded-xl border-2 border-black transition-colors">
-                    <span>Read Update</span>
+                    <span>${ctaLabel}</span>
                     <i class="fas fa-arrow-right text-xs group-hover:translate-x-0.5 transition-transform" aria-hidden="true"></i>
                 </a>
             </div>
         </article>
-    `).join('');
+    `;
+    }).join('');
 
     renderPressPagination(totalPages);
 }
+
+window.openPressReader = function(event, globalIndex) {
+    // Allow modifier-click / middle-click to open the local PDF directly in a new tab
+    if (event && (event.metaKey || event.ctrlKey || event.shiftKey || event.button === 1)) {
+        return true;
+    }
+
+    const item = pressState.allUpdates[globalIndex];
+    const modal = document.getElementById('modal-press-reader');
+    if (!item || !modal) return true;
+
+    if (!item.localPdfUrl && !item.content) {
+        return true; // Fall back to external URL link
+    }
+
+    if (event) event.preventDefault();
+
+    const titleEl = document.getElementById('press-reader-title');
+    const dateEl = document.getElementById('press-reader-date');
+    const sizeEl = document.getElementById('press-reader-size');
+    const downloadEl = document.getElementById('press-reader-download');
+    const newtabEl = document.getElementById('press-reader-newtab');
+    const bodyEl = document.getElementById('press-reader-body');
+
+    if (titleEl) titleEl.textContent = item.title || 'California PPC Newsletter';
+    if (dateEl) dateEl.textContent = item.displayDate || item.date || '';
+    if (sizeEl) sizeEl.textContent = formatPdfSize(item.pdfSizeKB);
+
+    if (item.localPdfUrl) {
+        if (downloadEl) {
+            downloadEl.href = item.localPdfUrl;
+            downloadEl.classList.remove('hidden');
+        }
+        if (newtabEl) {
+            newtabEl.href = item.localPdfUrl;
+            newtabEl.classList.remove('hidden');
+        }
+        if (bodyEl) {
+            bodyEl.innerHTML = `
+                <iframe src="${escapeHtml(item.localPdfUrl)}#view=FitH" title="${escapeHtml(item.title)}"
+                        class="w-full h-full border-0 bg-gray-200"></iframe>
+            `;
+        }
+    } else if (item.content) {
+        if (downloadEl) downloadEl.classList.add('hidden');
+        if (newtabEl) {
+            newtabEl.href = item.url || '#';
+            newtabEl.classList.toggle('hidden', !item.url);
+        }
+        if (bodyEl) {
+            bodyEl.innerHTML = `
+                <div class="h-full overflow-y-auto p-6 sm:p-10 bg-white">
+                    <div class="max-w-3xl mx-auto text-gray-800 text-base leading-relaxed whitespace-pre-line">
+                        ${escapeHtml(item.content)}
+                    </div>
+                </div>
+            `;
+        }
+    }
+
+    modal.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+    return false;
+};
+
+window.closePressReader = function() {
+    const modal = document.getElementById('modal-press-reader');
+    const bodyEl = document.getElementById('press-reader-body');
+    if (!modal || modal.classList.contains('hidden')) return;
+    modal.classList.add('hidden');
+    if (bodyEl) bodyEl.innerHTML = '';
+    document.body.style.overflow = '';
+};
 
 function renderPressPagination(totalPages) {
     const pagEl = document.getElementById('press-pagination');

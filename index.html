@@ -1288,6 +1288,45 @@
         </div>
     </div>
 
+    <!-- Press Newsletter PDF & Article Reader Modal -->
+    <div id="modal-press-reader" role="dialog" aria-modal="true" aria-labelledby="press-reader-title"
+         onclick="if (event.target === this) window.closePressReader();"
+         class="modal-overlay fixed inset-0 bg-black/80 z-[80] flex items-center justify-center p-3 sm:p-6 hidden">
+        <div class="bg-white rounded-2xl border-4 border-black shadow-[10px_10px_0px_#F6DA18] w-full max-w-5xl h-[88vh] flex flex-col overflow-hidden">
+            <!-- Modal Header -->
+            <div class="bg-black text-white px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#F6DA18]">
+                <div class="min-w-0 flex-1">
+                    <div class="flex flex-wrap items-center gap-2 mb-0.5">
+                        <span id="press-reader-date" class="bg-[#F6DA18] text-black font-condensed font-bold text-[11px] uppercase tracking-wider px-2 py-0.5 rounded"></span>
+                        <span id="press-reader-size" class="text-[11px] font-bold uppercase tracking-wider text-gray-300"></span>
+                    </div>
+                    <h2 id="press-reader-title" class="font-condensed text-lg sm:text-2xl font-black uppercase text-white truncate"></h2>
+                </div>
+                <div class="flex items-center gap-2 flex-shrink-0">
+                    <a id="press-reader-download" href="#" download
+                       class="inline-flex items-center gap-1.5 bg-[#F6DA18] hover:bg-yellow-400 text-black font-condensed font-bold text-xs uppercase tracking-wider px-3.5 py-2 rounded-lg border border-black transition-colors">
+                        <i class="fas fa-download" aria-hidden="true"></i>
+                        <span>Download PDF</span>
+                    </a>
+                    <a id="press-reader-newtab" href="#" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/20 text-white font-condensed font-bold text-xs uppercase tracking-wider px-3 py-2 rounded-lg border border-white/25 transition-colors">
+                        <span class="hidden sm:inline">Open in Tab</span>
+                        <i class="fas fa-external-link-alt text-[11px]" aria-hidden="true"></i>
+                    </a>
+                    <button type="button" onclick="window.closePressReader()" aria-label="Close Newsletter Reader"
+                            class="w-9 h-9 rounded-lg bg-white/10 hover:bg-[#F6DA18] hover:text-black flex items-center justify-center text-xl font-bold transition-colors">
+                        &times;
+                    </button>
+                </div>
+            </div>
+
+            <!-- Modal Body (Embedded PDF or Text Content) -->
+            <div id="press-reader-body" class="flex-1 bg-gray-100 overflow-hidden relative">
+                <!-- Injected dynamically -->
+            </div>
+        </div>
+    </div>
+
     <!-- ACCESSIBILITY & LANGUAGE SETTINGS PANEL -->
     <div id="a11y-panel" role="dialog" aria-modal="false" aria-label="Accessibility and Language Settings"
          class="notranslate hidden fixed top-16 right-4 sm:right-6 z-[70] w-[calc(100vw-2rem)] max-w-sm bg-white text-black rounded-2xl border-4 border-black shadow-[8px_8px_0px_#000000] overflow-hidden">
@@ -1391,7 +1430,7 @@
     </div>
 
     <!-- App Script -->
-    <script src="app.js?v=30"></script>
+    <script src="app.js?v=31"></script>
     <script>
         function googleTranslateElementInit() {
             if (window.google && window.google.translate) {
