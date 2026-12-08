@@ -721,11 +721,7 @@ function updateHeaderState() {
     document.body.classList.toggle('has-solid-header', isSubView);
 
     if (header) {
-        if (isSubView || window.scrollY > 30 || isMenuOpen) {
-            header.classList.add('scrolled');
-        } else {
-            header.classList.remove('scrolled');
-        }
+        header.classList.toggle('menu-open', Boolean(isMenuOpen));
     }
 }
 
@@ -845,7 +841,6 @@ function initNavigation() {
         });
     }
 
-    window.addEventListener('scroll', updateHeaderState, { passive: true });
     updateHeaderState();
 
     window.addEventListener('hashchange', () => {

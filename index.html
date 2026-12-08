@@ -42,19 +42,19 @@
     </script>
     
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="styles.css?v=23">
+    <link rel="stylesheet" href="styles.css?v=24">
 </head>
 <body class="bg-white text-gray-900 flex flex-col min-h-screen">
 
-    <!-- TRANSPARENT OVERLAY / STICKY HEADER -->
-    <header id="site-header" class="site-header fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+    <!-- TRANSPARENT OVERLAY HEADER (SCROLLS WITH PAGE) -->
+    <header id="site-header" class="site-header absolute top-0 left-0 right-0 z-50 transition-all duration-300">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 pb-4">
 
             <!-- DESKTOP SPLIT-NAV HEADER -->
             <div class="hidden lg:grid grid-cols-[1fr_auto_1fr] items-end gap-8 xl:gap-12">
 
                 <!-- Left Column: Top-Left Social Utility Row + Left Split Nav -->
-                <div class="flex flex-col justify-between gap-4 pb-2.5">
+                <div class="flex flex-col justify-between gap-4 pb-5">
                     <div class="flex items-center gap-4 text-white" aria-label="Social Media Links">
                         <a href="https://www.facebook.com/californiappc" target="_blank" rel="noopener noreferrer" aria-label="California PPC Facebook Page" title="Facebook"
                            class="text-white/90 hover:text-[#F6DA18] transition-colors text-sm">
@@ -89,15 +89,15 @@
                     </nav>
                 </div>
 
-                <!-- Center Column: Prominent Centered Transparent Logo -->
+                <!-- Center Column: Prominent Centered Circular Emblem -->
                 <div class="flex justify-center">
                     <button type="button" onclick="window.switchTab('home')" aria-label="California Poor People's Campaign Home" class="group focus:outline-none flex-shrink-0">
-                        <img src="images/ca-ppc-logo-transparent.png" alt="California Poor People's Campaign Logo" class="h-28 xl:h-32 w-auto object-contain drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)] transition-transform duration-200 group-hover:scale-[1.03]">
+                        <img src="images/ca-ppc-emblem-transparent.png" alt="California Poor People's Campaign Emblem" class="h-28 w-28 xl:h-32 xl:w-32 object-contain drop-shadow-[0_4px_12px_rgba(0,0,0,0.85)] transition-transform duration-200 group-hover:scale-[1.03]">
                     </button>
                 </div>
 
                 <!-- Right Column: Right Split Nav -->
-                <div class="flex flex-col justify-end pb-2.5">
+                <div class="flex flex-col justify-end pb-5">
                     <nav class="flex items-center justify-between gap-4 pl-2 xl:pl-6" aria-label="Primary Navigation Right">
                         <button onclick="window.switchTab('press')" data-tab="press" class="nav-link nav-tab-button">PRESS</button>
                         <button onclick="window.switchTab('directory')" data-tab="directory" class="nav-link nav-tab-button">PARTNERS</button>
@@ -111,7 +111,7 @@
             <div class="flex lg:hidden items-center justify-between">
                 <div class="w-10" aria-hidden="true"></div>
                 <button type="button" onclick="window.switchTab('home')" aria-label="California Poor People's Campaign Home" class="focus:outline-none">
-                    <img src="images/ca-ppc-logo-transparent.png" alt="California Poor People's Campaign Logo" class="h-20 sm:h-24 w-auto object-contain drop-shadow-[0_2px_6px_rgba(0,0,0,0.85)]">
+                    <img src="images/ca-ppc-emblem-transparent.png" alt="California Poor People's Campaign Emblem" class="h-20 w-20 sm:h-24 sm:w-24 object-contain drop-shadow-[0_3px_10px_rgba(0,0,0,0.85)]">
                 </button>
                 <button id="mobile-menu-btn" aria-label="Toggle Navigation Menu" aria-expanded="false" class="w-10 h-10 flex items-center justify-center text-white hover:text-[#F6DA18] text-2xl focus:outline-none rounded-lg border border-white/25 bg-black/40 transition-colors">
                     <i class="fas fa-bars"></i>
@@ -1102,6 +1102,6 @@
     </div>
 
     <!-- App Script -->
-    <script src="app.js?v=22"></script>
+    <script src="app.js?v=24"></script>
 </body>
 </html>
