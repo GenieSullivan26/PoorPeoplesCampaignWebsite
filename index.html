@@ -42,7 +42,7 @@
     </script>
     
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="styles.css?v=30">
+    <link rel="stylesheet" href="styles.css?v=31">
 </head>
 <body class="bg-white text-gray-900 flex flex-col min-h-screen">
 
@@ -929,28 +929,85 @@
         </section>
 
         <!-- ========================================== -->
-        <!-- VIEW 6: PRESS & MEDIA VIEW                -->
+        <!-- VIEW 6: PRESS & MEDIA CENTER              -->
         <!-- ========================================== -->
-        <section id="view-press" class="app-view hidden">
-            <div class="bg-black text-white py-12 border-b-6 border-black">
+        <section id="view-press" class="app-view hidden bg-gray-50">
+            <!-- Press Header Banner -->
+            <div class="bg-black text-white py-12 sm:py-14 border-b-6 border-black">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <h1 class="text-4xl font-black uppercase text-ppc-yellow">Press & Media Center</h1>
-                    <p class="text-gray-300">Press releases, media kits, statements, and contact information for journalists.</p>
+                    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+                        <div class="max-w-3xl">
+                            <span class="inline-block bg-[#F6DA18] text-black px-3 py-1 rounded text-xs font-bold uppercase tracking-widest mb-3 border border-black">
+                                California PPC Archive &bull; 2022–2026
+                            </span>
+                            <h1 class="text-4xl sm:text-5xl font-black uppercase text-white tracking-tight leading-none">
+                                Press &amp; <span class="text-[#F6DA18]">California Updates</span>
+                            </h1>
+                            <p class="text-gray-300 text-base sm:text-lg mt-3 leading-relaxed">
+                                Browse our complete archive of California Poor People’s Campaign weekly newsletters, statewide dispatches, and movement updates.
+                            </p>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-3">
+                            <a href="mailto:california@poorpeoplescampaign.org" onclick="return window.copyEmailAddress(event, this)" data-email="california@poorpeoplescampaign.org"
+                               class="inline-flex items-center gap-2 bg-[#F6DA18] hover:bg-yellow-400 text-black font-condensed font-bold text-sm uppercase tracking-wider px-5 py-3 rounded-xl border-2 border-black shadow-[4px_4px_0px_#FFFFFF] transition-all">
+                                <i class="fas fa-envelope" aria-hidden="true"></i>
+                                <span>Media Inquiries: Copy Email</span>
+                            </a>
+                            <a href="https://www.poorpeoplescampaign.org/updates/?state=california" target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-condensed font-bold text-sm uppercase tracking-wider px-5 py-3 rounded-xl border border-white/25 transition-colors">
+                                <span>National Archive</span>
+                                <i class="fas fa-external-link-alt text-xs" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </div>
                 </div>
             </div>
-            <div class="max-w-5xl mx-auto px-4 py-12 space-y-6">
-                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-                    <div class="md:col-span-8 bg-white p-6 rounded-xl border-3 border-black shadow-[4px_4px_0px_#000000]">
-                        <span class="text-xs font-bold text-ppc-red uppercase">Press Release &bull; Statewide Statement</span>
-                        <h3 class="text-xl font-bold text-black uppercase mt-1">CA Poor People's Campaign Launches Statewide Moral Mobilization</h3>
-                        <p class="text-sm text-gray-700 mt-2">Faith leaders, labor councils, and low-wealth communities launch coordinated outreach, education, and organizing drives across all 58 counties.</p>
-                    </div>
-                    <div class="md:col-span-4 bg-white p-6 rounded-xl border-3 border-black shadow-[4px_4px_0px_#000000] flex flex-col items-center text-center">
-                        <img src="images/ca-ppc-emblem.jpg" alt="California Poor People's Campaign Official Circular Emblem" class="w-40 h-40 rounded-full object-contain">
-                        <span class="text-xs font-bold uppercase tracking-wider text-black mt-3">Official CA PPC Emblem</span>
-                        <span class="text-[11px] text-gray-500">#FightPovertyNotThePoor</span>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
+                <!-- FEATURED LATEST UPDATE HERO CARD -->
+                <div id="press-featured-container" aria-live="polite">
+                    <div class="bg-white rounded-2xl border-4 border-black shadow-[8px_8px_0px_#000000] p-8 text-center text-gray-500 font-semibold">
+                        Loading latest California update...
                     </div>
                 </div>
+
+                <!-- SEARCH & YEAR FILTER TOOLBAR -->
+                <div class="bg-white rounded-2xl border-4 border-black shadow-[6px_6px_0px_#000000] p-5 sm:p-6 space-y-4">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <!-- Real-time Keyword Search -->
+                        <div class="relative flex-grow max-w-xl">
+                            <i class="fas fa-search text-gray-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></i>
+                            <input type="search" id="press-search-input" aria-label="Search California updates and newsletters"
+                                   placeholder="Search newsletters by date, month, year, or keyword..."
+                                   class="w-full pl-10 pr-10 py-2.5 bg-gray-50 text-black font-medium text-sm rounded-xl border-2 border-black focus:outline-none focus:ring-2 focus:ring-[#F6DA18] focus:bg-white transition-colors">
+                            <button type="button" id="press-search-clear" onclick="window.clearPressSearch()" aria-label="Clear search"
+                                    class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-black text-base font-bold">
+                                &times;
+                            </button>
+                        </div>
+
+                        <!-- Result Count Indicator -->
+                        <div id="press-result-count" class="font-condensed text-sm font-bold uppercase tracking-wider text-black bg-[#F6DA18] border-2 border-black px-3.5 py-2 rounded-lg self-start md:self-auto whitespace-nowrap">
+                            Loading archive...
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Year Filter Pills -->
+                    <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-gray-200" id="press-year-pills" role="tablist" aria-label="Filter updates by year">
+                        <!-- Injected via JS -->
+                    </div>
+                </div>
+
+                <!-- RESPONSIVE UPDATES CARD GRID -->
+                <div id="press-updates-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Injected via JS -->
+                </div>
+
+                <!-- PAGINATION CONTROLS -->
+                <nav id="press-pagination" aria-label="Updates archive pagination" class="flex flex-wrap items-center justify-center gap-2 pt-2">
+                    <!-- Injected via JS -->
+                </nav>
             </div>
         </section>
 
@@ -1334,7 +1391,7 @@
     </div>
 
     <!-- App Script -->
-    <script src="app.js?v=29"></script>
+    <script src="app.js?v=30"></script>
     <script>
         function googleTranslateElementInit() {
             if (window.google && window.google.translate) {

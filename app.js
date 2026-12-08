@@ -828,9 +828,318 @@ document.addEventListener('DOMContentLoaded', () => {
     initNavigation();
     initAccessibility();
     renderPartnerDirectory();
+    initPressArchive();
     initModals();
     handleInitialRoute();
 });
+
+// ==========================================
+// PRESS & CALIFORNIA UPDATES ARCHIVE
+// ==========================================
+
+const pressState = {
+    allUpdates: [],
+    selectedYear: 'all',
+    searchQuery: '',
+    currentPage: 1,
+    perPage: 12
+};
+
+function escapeHtml(str) {
+    return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
+function getPressFallbackExcerpt(item) {
+    if (item.excerpt && item.excerpt.trim()) return item.excerpt.trim();
+    if (item.category === 'Newsletter') {
+        return `Weekly dispatch from the California Poor People’s Campaign (${item.displayDate}) covering statewide organizing calls, actions, and movement updates.`;
+    }
+    return `Official update from the California Poor People’s Campaign published ${item.displayDate}.`;
+}
+
+function getPressVisualMarkup(item, isFeatured = false) {
+    const year = (item.date || '').slice(0, 4) || 'CA PPC';
+    const monthLabel = item.displayDate ? item.displayDate.split(' ')[0].toUpperCase() : 'UPDATE';
+    const fallbackHtml = `
+        <div class="press-fallback-art w-full h-full bg-[#0D0D0D] text-white relative overflow-hidden flex flex-col items-center justify-center p-5 text-center select-none">
+            <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#F6DA18 1px, transparent 1px); background-size: 16px 16px;" aria-hidden="true"></div>
+            <img src="images/ca-ppc-emblem-transparent.png" alt="" aria-hidden="true" loading="lazy" class="${isFeatured ? 'w-28 h-28 sm:w-32 sm:h-32' : 'w-20 h-20'} object-contain relative z-10 drop-shadow-[0_4px_10px_rgba(0,0,0,0.85)]">
+            <div class="relative z-10 mt-2.5 flex items-center gap-2">
+                <span class="bg-[#F6DA18] text-black font-condensed font-bold text-[11px] uppercase tracking-widest px-2.5 py-0.5 rounded">${escapeHtml(monthLabel)} ${escapeHtml(year)}</span>
+                <span class="bg-white/10 text-white border border-white/25 font-condensed font-bold text-[11px] uppercase tracking-widest px-2.5 py-0.5 rounded">${escapeHtml(item.category || 'Update')}</span>
+            </div>
+        </div>
+    `;
+
+    if (item.image) {
+        return `
+            <div class="relative w-full h-full bg-[#0D0D0D] overflow-hidden">
+                <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="lazy"
+                     class="w-full h-full object-cover"
+                     onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                <div class="hidden w-full h-full">${fallbackHtml}</div>
+            </div>
+        `;
+    }
+
+    return fallbackHtml;
+}
+
+async function initPressArchive() {
+    const searchInput = document.getElementById('press-search-input');
+    const clearBtn = document.getElementById('press-search-clear');
+
+    if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+            pressState.searchQuery = e.target.value.trim().toLowerCase();
+            pressState.currentPage = 1;
+            if (clearBtn) clearBtn.classList.toggle('hidden', !pressState.searchQuery);
+            renderPressArchive();
+        });
+    }
+
+    try {
+        const res = await fetch('src/data/california-updates.json?v=1');
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        pressState.allUpdates = Array.isArray(data) ? data : [];
+        renderPressFeatured();
+        renderPressYearPills();
+        renderPressArchive();
+    } catch (err) {
+        const grid = document.getElementById('press-updates-grid');
+        const featured = document.getElementById('press-featured-container');
+        if (featured) featured.innerHTML = '';
+        if (grid) {
+            grid.innerHTML = `
+                <div class="col-span-full bg-white rounded-2xl border-3 border-black p-8 text-center">
+                    <p class="font-bold text-black text-lg">Unable to load the California updates archive right now.</p>
+                    <a href="https://www.poorpeoplescampaign.org/updates/?state=california" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 mt-4 bg-[#F6DA18] text-black font-condensed font-bold uppercase px-5 py-2.5 rounded-lg border-2 border-black">
+                        Visit National Archive <i class="fas fa-external-link-alt text-xs"></i>
+                    </a>
+                </div>
+            `;
+        }
+    }
+}
+
+function renderPressFeatured() {
+    const container = document.getElementById('press-featured-container');
+    if (!container || !pressState.allUpdates.length) return;
+
+    const latest = pressState.allUpdates[0];
+    const excerpt = getPressFallbackExcerpt(latest);
+
+    container.innerHTML = `
+        <article class="bg-white rounded-2xl border-4 border-black shadow-[8px_8px_0px_#000000] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+            <div class="lg:col-span-5 min-h-[220px] lg:min-h-[280px] border-b-4 lg:border-b-0 lg:border-r-4 border-black">
+                ${getPressVisualMarkup(latest, true)}
+            </div>
+            <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between gap-5">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2.5 mb-3">
+                        <span class="bg-[#F6DA18] text-black font-condensed font-bold text-xs uppercase tracking-widest px-3 py-1 rounded border-2 border-black">
+                            <i class="fas fa-bolt mr-1" aria-hidden="true"></i> Featured Latest Update
+                        </span>
+                        <span class="bg-black text-white font-condensed font-bold text-xs uppercase tracking-wider px-3 py-1 rounded">
+                            <i class="far fa-calendar-alt text-[#F6DA18] mr-1.5" aria-hidden="true"></i>${escapeHtml(latest.displayDate || latest.date)}
+                        </span>
+                    </div>
+                    <h2 class="text-2xl sm:text-4xl font-black uppercase text-black leading-tight">
+                        <a href="${escapeHtml(latest.url)}" target="_blank" rel="noopener noreferrer" class="hover:text-ppc-red transition-colors">
+                            ${escapeHtml(latest.title)}
+                        </a>
+                    </h2>
+                    <p class="text-gray-700 text-sm sm:text-base mt-3 leading-relaxed">
+                        ${escapeHtml(excerpt)}
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t-2 border-gray-200">
+                    <span class="text-xs font-bold uppercase tracking-wider text-gray-500">
+                        <i class="fas fa-newspaper text-ppc-red mr-1" aria-hidden="true"></i> ${escapeHtml(latest.category || 'Newsletter')} &bull; California PPC
+                    </span>
+                    <a href="${escapeHtml(latest.url)}" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 bg-[#F6DA18] hover:bg-yellow-400 text-black font-condensed font-bold text-base uppercase tracking-wider px-6 py-3 rounded-xl border-2 border-black shadow-[4px_4px_0px_#000000] hover:translate-y-[-1px] transition-all">
+                        <span>Read Update</span>
+                        <i class="fas fa-arrow-right text-sm" aria-hidden="true"></i>
+                    </a>
+                </div>
+            </div>
+        </article>
+    `;
+}
+
+function renderPressYearPills() {
+    const container = document.getElementById('press-year-pills');
+    if (!container) return;
+
+    const counts = {};
+    pressState.allUpdates.forEach(item => {
+        const y = (item.date || '').slice(0, 4);
+        if (y) counts[y] = (counts[y] || 0) + 1;
+    });
+
+    const years = Object.keys(counts).sort((a, b) => b.localeCompare(a));
+    const pills = [
+        `<button type="button" role="tab" aria-selected="${pressState.selectedYear === 'all'}" onclick="window.selectPressYear('all')" class="press-year-pill ${pressState.selectedYear === 'all' ? 'active' : ''}">All (${pressState.allUpdates.length})</button>`,
+        ...years.map(y => `
+            <button type="button" role="tab" aria-selected="${pressState.selectedYear === y}" onclick="window.selectPressYear('${y}')" class="press-year-pill ${pressState.selectedYear === y ? 'active' : ''}">
+                ${y} (${counts[y]})
+            </button>
+        `)
+    ];
+
+    container.innerHTML = pills.join('');
+}
+
+function getFilteredPressUpdates() {
+    return pressState.allUpdates.filter(item => {
+        const matchesYear = pressState.selectedYear === 'all' || (item.date || '').startsWith(pressState.selectedYear);
+        if (!matchesYear) return false;
+        if (!pressState.searchQuery) return true;
+        const haystack = `${item.title} ${item.displayDate} ${item.date} ${item.excerpt} ${item.category}`.toLowerCase();
+        return haystack.includes(pressState.searchQuery);
+    });
+}
+
+function renderPressArchive() {
+    const grid = document.getElementById('press-updates-grid');
+    const countEl = document.getElementById('press-result-count');
+    const pagEl = document.getElementById('press-pagination');
+    if (!grid) return;
+
+    const filtered = getFilteredPressUpdates();
+    const total = filtered.length;
+    const totalPages = Math.max(1, Math.ceil(total / pressState.perPage));
+    if (pressState.currentPage > totalPages) pressState.currentPage = totalPages;
+
+    const startIdx = (pressState.currentPage - 1) * pressState.perPage;
+    const pageItems = filtered.slice(startIdx, startIdx + pressState.perPage);
+
+    if (countEl) {
+        if (total === 0) {
+            countEl.textContent = `Showing 0 of ${pressState.allUpdates.length} updates`;
+        } else {
+            const endIdx = Math.min(startIdx + pageItems.length, total);
+            countEl.textContent = `Showing ${startIdx + 1}–${endIdx} of ${total} updates`;
+        }
+    }
+
+    if (!pageItems.length) {
+        grid.innerHTML = `
+            <div class="col-span-full bg-white rounded-2xl border-3 border-black shadow-[4px_4px_0px_#000000] p-10 text-center space-y-3">
+                <i class="fas fa-search text-3xl text-gray-400" aria-hidden="true"></i>
+                <h3 class="text-xl font-black uppercase text-black">No matching updates found</h3>
+                <p class="text-sm text-gray-600">Try clearing your search or selecting a different year.</p>
+                <button type="button" onclick="window.clearPressSearch(); window.selectPressYear('all');"
+                        class="inline-flex items-center gap-2 bg-[#F6DA18] text-black font-condensed font-bold text-sm uppercase px-5 py-2.5 rounded-lg border-2 border-black">
+                    Reset Filters
+                </button>
+            </div>
+        `;
+        if (pagEl) pagEl.innerHTML = '';
+        return;
+    }
+
+    grid.innerHTML = pageItems.map(item => `
+        <article class="bg-white rounded-2xl border-3 border-black shadow-[6px_6px_0px_#000000] hover:translate-y-[-2px] transition-all overflow-hidden flex flex-col justify-between group">
+            <div>
+                <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="block h-44 border-b-3 border-black overflow-hidden">
+                    ${getPressVisualMarkup(item, false)}
+                </a>
+                <div class="p-5">
+                    <div class="flex items-center justify-between gap-2 mb-2.5">
+                        <span class="inline-flex items-center gap-1.5 bg-black text-[#F6DA18] font-condensed font-bold text-[11px] uppercase tracking-wider px-2.5 py-1 rounded">
+                            <i class="far fa-calendar-alt" aria-hidden="true"></i>${escapeHtml(item.displayDate || item.date)}
+                        </span>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-ppc-red">${escapeHtml(item.category || 'Update')}</span>
+                    </div>
+                    <h3 class="font-condensed text-xl font-black uppercase text-black leading-snug group-hover:text-ppc-red transition-colors">
+                        <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">
+                            ${escapeHtml(item.title)}
+                        </a>
+                    </h3>
+                    <p class="text-sm text-gray-600 mt-2 line-clamp-3 leading-relaxed">
+                        ${escapeHtml(getPressFallbackExcerpt(item))}
+                    </p>
+                </div>
+            </div>
+            <div class="px-5 pb-5 pt-2">
+                <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center justify-between w-full bg-gray-100 group-hover:bg-[#F6DA18] text-black font-condensed font-bold text-sm uppercase tracking-wider px-4 py-2.5 rounded-xl border-2 border-black transition-colors">
+                    <span>Read Update</span>
+                    <i class="fas fa-arrow-right text-xs group-hover:translate-x-0.5 transition-transform" aria-hidden="true"></i>
+                </a>
+            </div>
+        </article>
+    `).join('');
+
+    renderPressPagination(totalPages);
+}
+
+function renderPressPagination(totalPages) {
+    const pagEl = document.getElementById('press-pagination');
+    if (!pagEl) return;
+
+    if (totalPages <= 1) {
+        pagEl.innerHTML = '';
+        return;
+    }
+
+    const cur = pressState.currentPage;
+    const pages = [];
+    for (let p = 1; p <= totalPages; p++) {
+        if (p === 1 || p === totalPages || Math.abs(p - cur) <= 1) {
+            pages.push(p);
+        } else if (pages[pages.length - 1] !== '...') {
+            pages.push('...');
+        }
+    }
+
+    pagEl.innerHTML = `
+        <button type="button" class="press-page-btn" ${cur === 1 ? 'disabled' : ''} onclick="window.setPressPage(${cur - 1})" aria-label="Previous page">
+            <i class="fas fa-chevron-left mr-1.5 text-xs" aria-hidden="true"></i> Prev
+        </button>
+        ${pages.map(p => p === '...'
+            ? `<span class="px-2 font-bold text-gray-500">…</span>`
+            : `<button type="button" class="press-page-btn ${p === cur ? 'active' : ''}" onclick="window.setPressPage(${p})" aria-label="Page ${p}" ${p === cur ? 'aria-current="page"' : ''}>${p}</button>`
+        ).join('')}
+        <button type="button" class="press-page-btn" ${cur === totalPages ? 'disabled' : ''} onclick="window.setPressPage(${cur + 1})" aria-label="Next page">
+            Next <i class="fas fa-chevron-right ml-1.5 text-xs" aria-hidden="true"></i>
+        </button>
+    `;
+}
+
+window.selectPressYear = function(year) {
+    pressState.selectedYear = year;
+    pressState.currentPage = 1;
+    renderPressYearPills();
+    renderPressArchive();
+};
+
+window.setPressPage = function(pageNum) {
+    pressState.currentPage = pageNum;
+    renderPressArchive();
+    const toolbar = document.getElementById('press-search-input');
+    if (toolbar) toolbar.scrollIntoView({ behavior: 'smooth', block: 'center' });
+};
+
+window.clearPressSearch = function() {
+    const input = document.getElementById('press-search-input');
+    const clearBtn = document.getElementById('press-search-clear');
+    if (input) input.value = '';
+    if (clearBtn) clearBtn.classList.add('hidden');
+    pressState.searchQuery = '';
+    pressState.currentPage = 1;
+    renderPressArchive();
+};
 
 // ==========================================
 // ACCESSIBILITY & LANGUAGE CONTROLLER
