@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="California Poor People's Campaign: A National Call for Moral Revival. GOTV 2026 Voter Center, Regional Mobilization, and Partners.">
-    <title>California Poor People's Campaign | GOTV 2026 & Mobilization Portal</title>
+    <meta name="description" content="California Poor People's Campaign: A National Call for Moral Revival. Regional Mobilization, Organizing Hubs, and Partners.">
+    <title>California Poor People's Campaign | A National Call for Moral Revival</title>
     
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -119,8 +119,7 @@
                     <button onclick="window.switchTab('action')" data-tab="action" class="nav-link block w-full py-2 hover:text-ppc-yellow border-b border-gray-800">TAKE ACTION</button>
                     <button onclick="window.switchTab('press')" data-tab="press" class="nav-link block w-full py-2 hover:text-ppc-yellow border-b border-gray-800">PRESS</button>
                     <button onclick="window.switchTab('directory')" data-tab="directory" class="nav-link block w-full py-2 hover:text-ppc-yellow border-b border-gray-800">PARTNERS</button>
-                    <button onclick="window.switchTab('donate')" data-tab="donate" class="nav-link block w-full py-2 text-ppc-yellow border-b border-gray-800">DONATE</button>
-                    <button onclick="window.switchTab('gotv')" data-tab="gotv" class="nav-link block w-full py-3 bg-ppc-red text-white rounded mt-2">GOTV 2026 HUB</button>
+                    <button onclick="window.switchTab('donate')" data-tab="donate" class="nav-link block w-full py-2 text-ppc-yellow">DONATE</button>
                 </div>
 
             </div>
@@ -155,8 +154,8 @@
                             </p>
 
                             <div class="flex flex-col sm:flex-row gap-4 pt-2 justify-center lg:justify-start">
-                                <button onclick="window.switchTab('gotv')" class="bg-ppc-yellow text-black hover:bg-yellow-400 font-condensed font-bold text-xl px-8 py-4 rounded-xl border-3 border-black shadow-[4px_4px_0px_#000000] hover:translate-y-[-2px] transition-all flex items-center justify-center gap-3">
-                                    <i class="fas fa-vote-yea text-2xl"></i> GOTV 2026 CENTER
+                                <button onclick="window.switchTab('action')" class="bg-ppc-yellow text-black hover:bg-yellow-400 font-condensed font-bold text-xl px-8 py-4 rounded-xl border-3 border-black shadow-[4px_4px_0px_#000000] hover:translate-y-[-2px] transition-all flex items-center justify-center gap-3">
+                                    <i class="fas fa-bullhorn text-2xl"></i> TAKE ACTION
                                 </button>
                                 <button onclick="window.switchTab('directory')" class="bg-white text-black hover:bg-gray-100 font-condensed font-bold text-xl px-8 py-4 rounded-xl border-3 border-black shadow-[4px_4px_0px_#000000] hover:translate-y-[-2px] transition-all flex items-center justify-center gap-3">
                                     <i class="fas fa-users text-2xl text-ppc-red"></i> PARTNERS
@@ -190,7 +189,7 @@
                         <span class="bg-black text-white px-3 py-1 rounded text-xs font-bold uppercase tracking-widest">Interactive Statewide Map</span>
                         <h2 class="text-3xl sm:text-5xl font-black uppercase text-black mt-2">California Regional Breakdown</h2>
                         <p class="text-gray-700 text-base sm:text-lg mt-3">
-                            Click or tap on Northern California or Southern California below to explore organizing hubs, active county committees, and regional GOTV initiatives.
+                            Click or tap on Northern California or Southern California below to explore organizing hubs, active county committees, and regional mobilization initiatives.
                         </p>
 
                         <!-- Region Toggle Buttons -->
@@ -620,133 +619,6 @@
         </section>
 
         <!-- ========================================== -->
-        <!-- VIEW 2: GOTV 2026 RESOURCE CENTER          -->
-        <!-- ========================================== -->
-        <section id="view-gotv" class="app-view hidden">
-            
-            <!-- GOTV CAMPAIGN HEADER -->
-            <div class="bg-ppc-red text-white py-12 border-b-6 border-black">
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-                        <div>
-                            <div class="inline-block bg-ppc-yellow text-black px-3 py-1 rounded text-xs font-bold uppercase tracking-widest mb-3 border border-black">
-                                October 2026 Midterm Election Newsletter
-                            </div>
-                            <h1 class="text-3xl sm:text-5xl md:text-6xl font-black uppercase tracking-tight leading-tight">
-                                THE CA POOR PEOPLE’S CAMPAIGN: GOTV NEWSLETTER
-                            </h1>
-                            <p class="text-xl sm:text-2xl font-light text-yellow-200 mt-2">
-                                Voter Registration, Education, and Election Defense.
-                            </p>
-                        </div>
-                        <img src="darkppclog.jpg" alt="CA PPC Official Logo" class="h-36 w-auto object-contain hidden md:block flex-shrink-0 drop-shadow-[0_4px_10px_rgba(0,0,0,0.5)]">
-                    </div>
-                </div>
-            </div>
-
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-                
-                <!-- CRITICAL ELECTION DATES TIMELINE BANNER -->
-                <div class="mb-12">
-                    <div class="flex items-center justify-between border-b-3 border-black pb-3 mb-6">
-                        <div>
-                            <span class="text-xs font-bold text-ppc-red uppercase">Timeline & Milestones</span>
-                            <h2 class="text-2xl sm:text-3xl font-black uppercase text-black">Critical October 2026 Election Dates</h2>
-                        </div>
-                        <span class="bg-black text-ppc-yellow px-3 py-1 rounded text-xs font-bold uppercase hidden sm:inline">Midterm Election Calendar</span>
-                    </div>
-
-                    <!-- Date Cards Sequence -->
-                    <div id="critical-dates-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                        <!-- Injected via JavaScript -->
-                    </div>
-                </div>
-
-                <!-- REGIONAL EVENTS ACCORDION SECTION -->
-                <div class="mb-16">
-                    <div class="bg-black text-white p-6 rounded-2xl border-3 border-black shadow-[6px_6px_0px_#000000] mb-8">
-                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                            <div>
-                                <h2 class="text-2xl sm:text-3xl font-black uppercase text-ppc-yellow">Regional Events By County & City</h2>
-                                <p class="text-sm text-gray-300 mt-1">Explore voter registration drives, phone banks, candidate forums, and precinct canvasses across the Bay Area.</p>
-                            </div>
-                            
-                            <!-- Search Bar for Events -->
-                            <div class="relative min-w-[280px]">
-                                <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
-                                <input type="text" id="events-search-input" placeholder="Search city, county, or event..." 
-                                       class="w-full pl-9 pr-4 py-2 bg-gray-900 text-white placeholder-gray-400 rounded-lg border border-gray-700 text-sm focus:outline-none focus:border-ppc-yellow">
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Accordion Container -->
-                    <div id="events-accordion-container" class="space-y-6">
-                        <!-- Accordion Items Injected via JavaScript -->
-                    </div>
-                </div>
-
-                <!-- CALL TO ACTION: 4-STEP "HOW TO GET INVOLVED" BLOCK -->
-                <div class="bg-ppc-black text-white rounded-2xl p-8 lg:p-12 border-4 border-black shadow-[8px_8px_0px_#F6DA18] mb-12">
-                    <div class="text-center max-w-3xl mx-auto mb-10">
-                        <span class="bg-ppc-yellow text-black px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest border border-black">Take Action Now</span>
-                        <h2 class="text-3xl sm:text-5xl font-black uppercase text-ppc-yellow mt-2">How to Get Involved in GOTV 2026</h2>
-                        <p class="text-gray-300 text-base sm:text-lg mt-2">Four concrete ways you can help register, educate, and defend voters across California.</p>
-                    </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
-                        
-                        <!-- Step 1 -->
-                        <div class="bg-gray-900 p-6 rounded-xl border-2 border-gray-800 flex flex-col justify-between">
-                            <div>
-                                <div class="w-12 h-12 rounded-full bg-ppc-yellow text-black font-black text-2xl flex items-center justify-center mb-4">1</div>
-                                <h3 class="text-xl font-bold uppercase text-white mb-2">RSVP and Attend Events</h3>
-                                <p class="text-sm text-gray-400 leading-relaxed">Get out into your community and talk to your neighbors or get involved however you can.</p>
-                            </div>
-                        </div>
-
-                        <!-- Step 2 -->
-                        <div class="bg-gray-900 p-6 rounded-xl border-2 border-gray-800 flex flex-col justify-between">
-                            <div>
-                                <div class="w-12 h-12 rounded-full bg-ppc-yellow text-black font-black text-2xl flex items-center justify-center mb-4">2</div>
-                                <h3 class="text-xl font-bold uppercase text-white mb-2">Spread the Word</h3>
-                                <p class="text-sm text-gray-400 leading-relaxed">Share this newsletter with your congregations, union locals, and community networks.</p>
-                            </div>
-                        </div>
-
-                        <!-- Step 3 -->
-                        <div class="bg-gray-900 p-6 rounded-xl border-2 border-gray-800 flex flex-col justify-between">
-                            <div>
-                                <div class="w-12 h-12 rounded-full bg-ppc-yellow text-black font-black text-2xl flex items-center justify-center mb-4">3</div>
-                                <h3 class="text-xl font-bold uppercase text-white mb-2">Adopt a Precinct</h3>
-                                <p class="text-sm text-gray-400 leading-relaxed">Coordinate with local labor councils or community groups listed to cover high-impact neighborhoods.</p>
-                            </div>
-                        </div>
-
-                        <!-- Step 4 -->
-                        <div class="bg-gray-900 p-6 rounded-xl border-2 border-gray-800 flex flex-col justify-between">
-                            <div>
-                                <div class="w-12 h-12 rounded-full bg-ppc-yellow text-black font-black text-2xl flex items-center justify-center mb-4">4</div>
-                                <h3 class="text-xl font-bold uppercase text-white mb-2">Protect the Vote</h3>
-                                <p class="text-sm text-gray-400 leading-relaxed">Participate in nonpartisan election defense and voter protection training sessions.</p>
-                            </div>
-                        </div>
-
-                    </div>
-
-                    <!-- Closing Quote -->
-                    <div class="text-center border-t-2 border-gray-800 pt-8">
-                        <p class="text-2xl sm:text-4xl font-black italic uppercase text-ppc-yellow tracking-wide">
-                            "Forward Together! Not One Step Back!"
-                        </p>
-                    </div>
-                </div>
-
-            </div>
-
-        </section>
-
-        <!-- ========================================== -->
         <!-- VIEW 3: PARTNER DIRECTORY (TABBED SECTORS) -->
         <!-- ========================================== -->
         <section id="view-directory" class="app-view hidden">
@@ -813,7 +685,7 @@
             <div class="bg-ppc-red text-white py-12 border-b-6 border-black">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <h1 class="text-4xl font-black uppercase">Take Action</h1>
-                    <p class="text-xl text-yellow-200">Join statewide meetings, connect with local committees, or train for election protection.</p>
+                    <p class="text-xl text-yellow-200">Join statewide meetings, connect with local committees, and explore movement resources.</p>
                 </div>
             </div>
             <div class="max-w-5xl mx-auto px-4 py-12 space-y-8">
@@ -832,7 +704,7 @@
                                 4th Wednesday Statewide Organizing Meeting
                             </h2>
                             <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
-                                Join low-wealth workers, faith leaders, labor partners, and community organizers from across California every 4th Wednesday of the month. Align on statewide campaigns, coordinate GOTV 2026 drives, and build moral power across all 58 counties.
+                                Join low-wealth workers, faith leaders, labor partners, and community organizers from across California every 4th Wednesday of the month. Align on statewide campaigns, coordinate grassroots mobilization drives, and build moral power across all 58 counties.
                             </p>
                             <div class="flex flex-wrap items-center gap-4 text-xs sm:text-sm font-bold text-gray-200 pt-1">
                                 <span class="flex items-center gap-1.5"><i class="fas fa-calendar-alt text-[#F6DA18]"></i> Every 4th Wednesday</span>
@@ -859,9 +731,9 @@
                             <button onclick="window.switchTab('directory')" class="bg-black text-white px-4 py-2 rounded font-bold text-xs uppercase">Find Local Partners &rarr;</button>
                         </div>
                         <div class="bg-white p-6 rounded-xl border-3 border-black shadow-[4px_4px_0px_#000000]">
-                            <h3 class="text-xl font-bold uppercase text-black mb-2"><i class="fas fa-shield-alt text-ppc-red mr-2"></i> Election Protection</h3>
-                            <p class="text-sm text-gray-600 mb-4">Train to become a nonpartisan poll monitor and protect low-wealth voters at vote centers on Election Day.</p>
-                            <button onclick="window.switchTab('gotv')" class="bg-ppc-yellow text-black px-4 py-2 rounded font-bold text-xs uppercase">View GOTV Schedule &rarr;</button>
+                            <h3 class="text-xl font-bold uppercase text-black mb-2"><i class="fas fa-book-open text-ppc-red mr-2"></i> Movement Resources</h3>
+                            <p class="text-sm text-gray-600 mb-4">Explore our fundamental principles, policy demands, state fact sheets, and Third Reconstruction organizing library.</p>
+                            <button onclick="window.switchTab('about')" class="bg-ppc-yellow text-black px-4 py-2 rounded font-bold text-xs uppercase">Explore Resources &rarr;</button>
                         </div>
                     </div>
                     <div class="md:col-span-5 bg-white p-6 rounded-xl border-3 border-black shadow-[6px_6px_0px_#000000] flex flex-col items-center justify-center text-center">
@@ -885,9 +757,9 @@
             <div class="max-w-5xl mx-auto px-4 py-12 space-y-6">
                 <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
                     <div class="md:col-span-8 bg-white p-6 rounded-xl border-3 border-black shadow-[4px_4px_0px_#000000]">
-                        <span class="text-xs font-bold text-ppc-red uppercase">Press Release &bull; Oct 2026</span>
-                        <h3 class="text-xl font-bold text-black uppercase mt-1">CA Poor People's Campaign Launches Statewide GOTV Mobilization</h3>
-                        <p class="text-sm text-gray-700 mt-2">Faith leaders, labor councils, and low-wealth voters launch coordinated voter education and turnout drives across all 58 counties.</p>
+                        <span class="text-xs font-bold text-ppc-red uppercase">Press Release &bull; Statewide Statement</span>
+                        <h3 class="text-xl font-bold text-black uppercase mt-1">CA Poor People's Campaign Launches Statewide Moral Mobilization</h3>
+                        <p class="text-sm text-gray-700 mt-2">Faith leaders, labor councils, and low-wealth communities launch coordinated outreach, education, and organizing drives across all 58 counties.</p>
                     </div>
                     <div class="md:col-span-4 bg-white p-6 rounded-xl border-3 border-black shadow-[4px_4px_0px_#000000] flex flex-col items-center text-center">
                         <img src="images/ca-ppc-emblem.jpg" alt="California Poor People's Campaign Official Circular Emblem" class="w-40 h-40 rounded-full object-contain">
@@ -986,7 +858,7 @@
                                 </li>
                                 <li class="flex items-start gap-2">
                                     <i class="fas fa-check-circle text-black mt-0.5"></i>
-                                    <span><strong>Election Protection:</strong> Deploying trained poll monitors to defend voter access at voting centers.</span>
+                                    <span><strong>Community Organizing:</strong> Supporting local committees, leadership development, and grassroots moral witness across California.</span>
                                 </li>
                             </ul>
                         </div>
@@ -1138,7 +1010,6 @@
             <div class="grid grid-cols-2 gap-4 text-sm font-bold uppercase">
                 <button onclick="window.switchTab('home'); window.closeModal('modal-sitemap');" class="text-left hover:text-ppc-red">&bull; Home</button>
                 <button onclick="window.switchTab('about'); window.closeModal('modal-sitemap');" class="text-left hover:text-ppc-red">&bull; About Movement</button>
-                <button onclick="window.switchTab('gotv'); window.closeModal('modal-sitemap');" class="text-left hover:text-ppc-red">&bull; GOTV 2026 Resource Hub</button>
                 <button onclick="window.switchTab('directory'); window.closeModal('modal-sitemap');" class="text-left hover:text-ppc-red">&bull; Partners</button>
                 <button onclick="window.switchTab('action'); window.closeModal('modal-sitemap');" class="text-left hover:text-ppc-red">&bull; Take Action</button>
                 <button onclick="window.switchTab('press'); window.closeModal('modal-sitemap');" class="text-left hover:text-ppc-red">&bull; Press Center</button>
@@ -1160,6 +1031,6 @@
     </div>
 
     <!-- App Script -->
-    <script src="app.js?v=20"></script>
+    <script src="app.js?v=21"></script>
 </body>
 </html>
