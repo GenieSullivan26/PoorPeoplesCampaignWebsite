@@ -955,11 +955,194 @@ window.closeModal = function(modalId) {
 
 document.addEventListener('DOMContentLoaded', () => {
     initNavigation();
+    initAccessibility();
     renderPartnerDirectory();
     initCaliforniaMap();
     initModals();
     handleInitialRoute();
 });
+
+// ==========================================
+// ACCESSIBILITY & LANGUAGE CONTROLLER
+// ==========================================
+
+const A11Y_STORAGE_KEY = 'cappc_a11y_prefs_v1';
+const defaultA11yPrefs = {
+    lang: 'en',
+    fontScale: 100,
+    highContrast: false,
+    readableFont: false,
+    highlightLinks: false,
+    reduceMotion: false,
+    grayscale: false
+};
+
+let a11yPrefs = { ...defaultA11yPrefs };
+
+function initAccessibility() {
+    try {
+        const saved = JSON.parse(localStorage.getItem(A11Y_STORAGE_KEY) || 'null');
+        if (saved && typeof saved === 'object') {
+            a11yPrefs = { ...defaultA11yPrefs, ...saved };
+        }
+    } catch (_) {
+        a11yPrefs = { ...defaultA11yPrefs };
+    }
+
+    applyA11yPrefs();
+
+    if (a11yPrefs.lang && a11yPrefs.lang !== 'en') {
+        applyGoogleTranslateLanguage(a11yPrefs.lang, false);
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            window.closeA11yPanel();
+        }
+    });
+
+    document.addEventListener('click', (e) => {
+        const panel = document.getElementById('a11y-panel');
+        const desktopBtn = document.getElementById('a11y-menu-btn');
+        const mobileBtn = document.getElementById('mobile-a11y-btn');
+        if (!panel || panel.classList.contains('hidden')) return;
+        const clickedInside = panel.contains(e.target) ||
+                              (desktopBtn && desktopBtn.contains(e.target)) ||
+                              (mobileBtn && mobileBtn.contains(e.target));
+        if (!clickedInside) {
+            window.closeA11yPanel();
+        }
+    });
+}
+
+function saveA11yPrefs() {
+    try {
+        localStorage.setItem(A11Y_STORAGE_KEY, JSON.stringify(a11yPrefs));
+    } catch (_) {}
+}
+
+function applyA11yPrefs() {
+    const root = document.documentElement;
+    root.style.fontSize = `${a11yPrefs.fontScale}%`;
+    root.lang = a11yPrefs.lang || 'en';
+    root.dir = a11yPrefs.lang === 'ar' ? 'rtl' : 'ltr';
+
+    root.classList.toggle('a11y-high-contrast', Boolean(a11yPrefs.highContrast));
+    root.classList.toggle('a11y-readable-font', Boolean(a11yPrefs.readableFont));
+    root.classList.toggle('a11y-highlight-links', Boolean(a11yPrefs.highlightLinks));
+    root.classList.toggle('a11y-reduce-motion', Boolean(a11yPrefs.reduceMotion));
+    root.classList.toggle('a11y-grayscale', Boolean(a11yPrefs.grayscale));
+
+    const scaleLabel = document.getElementById('a11y-font-scale-label');
+    if (scaleLabel) scaleLabel.textContent = `${a11yPrefs.fontScale}%`;
+
+    const headerSelect = document.getElementById('header-language-select');
+    const panelSelect = document.getElementById('panel-language-select');
+    if (headerSelect) headerSelect.value = a11yPrefs.lang;
+    if (panelSelect) panelSelect.value = a11yPrefs.lang;
+
+    const toggleMap = {
+        highContrast: 'a11y-toggle-contrast',
+        readableFont: 'a11y-toggle-readable',
+        highlightLinks: 'a11y-toggle-links',
+        reduceMotion: 'a11y-toggle-motion',
+        grayscale: 'a11y-toggle-grayscale'
+    };
+
+    Object.entries(toggleMap).forEach(([key, id]) => {
+        const btn = document.getElementById(id);
+        if (!btn) return;
+        const active = Boolean(a11yPrefs[key]);
+        btn.setAttribute('aria-checked', active ? 'true' : 'false');
+        const pill = btn.querySelector('.a11y-pill');
+        if (pill) pill.textContent = active ? 'On' : 'Off';
+    });
+}
+
+window.toggleA11yPanel = function() {
+    const panel = document.getElementById('a11y-panel');
+    if (!panel) return;
+    const willOpen = panel.classList.contains('hidden');
+    panel.classList.toggle('hidden', !willOpen);
+    ['a11y-menu-btn', 'mobile-a11y-btn'].forEach(id => {
+        const btn = document.getElementById(id);
+        if (btn) btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+    });
+};
+
+window.closeA11yPanel = function() {
+    const panel = document.getElementById('a11y-panel');
+    if (!panel || panel.classList.contains('hidden')) return;
+    panel.classList.add('hidden');
+    ['a11y-menu-btn', 'mobile-a11y-btn'].forEach(id => {
+        const btn = document.getElementById(id);
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+    });
+};
+
+window.adjustFontSize = function(delta) {
+    a11yPrefs.fontScale = Math.max(90, Math.min(130, a11yPrefs.fontScale + delta));
+    saveA11yPrefs();
+    applyA11yPrefs();
+};
+
+window.resetFontSize = function() {
+    a11yPrefs.fontScale = 100;
+    saveA11yPrefs();
+    applyA11yPrefs();
+};
+
+window.toggleA11yOption = function(key) {
+    if (key in a11yPrefs) {
+        a11yPrefs[key] = !a11yPrefs[key];
+        saveA11yPrefs();
+        applyA11yPrefs();
+    }
+};
+
+function applyGoogleTranslateLanguage(langCode, allowRetry = true) {
+    const cookieVal = langCode === 'en' ? '/en/en' : `/en/${langCode}`;
+    document.cookie = `googtrans=${cookieVal}; path=/`;
+    if (window.location.hostname && window.location.hostname.includes('.')) {
+        document.cookie = `googtrans=${cookieVal}; path=/; domain=.${window.location.hostname}`;
+    }
+
+    const combo = document.querySelector('.goog-te-combo');
+    if (combo) {
+        combo.value = langCode;
+        combo.dispatchEvent(new Event('change'));
+    } else if (allowRetry) {
+        let attempts = 0;
+        const interval = setInterval(() => {
+            attempts += 1;
+            const c = document.querySelector('.goog-te-combo');
+            if (c) {
+                clearInterval(interval);
+                c.value = langCode;
+                c.dispatchEvent(new Event('change'));
+            } else if (attempts >= 15) {
+                clearInterval(interval);
+            }
+        }, 250);
+    }
+}
+
+window.changeSiteLanguage = function(langCode) {
+    a11yPrefs.lang = langCode || 'en';
+    saveA11yPrefs();
+    applyA11yPrefs();
+    applyGoogleTranslateLanguage(a11yPrefs.lang, true);
+};
+
+window.resetAllA11y = function() {
+    const prevLang = a11yPrefs.lang;
+    a11yPrefs = { ...defaultA11yPrefs };
+    saveA11yPrefs();
+    applyA11yPrefs();
+    if (prevLang !== 'en') {
+        applyGoogleTranslateLanguage('en', true);
+    }
+};
 
 function initNavigation() {
     const navButtons = document.querySelectorAll('.nav-link');

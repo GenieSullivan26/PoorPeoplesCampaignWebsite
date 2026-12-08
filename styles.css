@@ -357,3 +357,82 @@ body.has-solid-header .site-header {
         scroll-behavior: auto !important;
     }
 }
+
+/* Suppress default Google Translate top banner bar */
+.goog-te-banner-frame,
+iframe.goog-te-banner-frame,
+.skiptranslate > iframe {
+    display: none !important;
+}
+
+body {
+    top: 0 !important;
+}
+
+/* Active toggle styling inside Accessibility Panel */
+.a11y-option-btn[aria-checked="true"] {
+    background-color: #F6DA18;
+    color: #000000;
+}
+
+.a11y-option-btn[aria-checked="true"] .a11y-pill {
+    background-color: #000000;
+    color: #F6DA18;
+}
+
+/* Manual Accessibility Modes */
+html.a11y-high-contrast body {
+    background-color: #000000 !important;
+    color: #FFFFFF !important;
+}
+
+html.a11y-high-contrast main section,
+html.a11y-high-contrast main .bg-white,
+html.a11y-high-contrast main .bg-gray-50,
+html.a11y-high-contrast main .bg-gray-100 {
+    background-color: #000000 !important;
+    color: #FFFFFF !important;
+    border-color: #F6DA18 !important;
+}
+
+html.a11y-high-contrast main h1,
+html.a11y-high-contrast main h2,
+html.a11y-high-contrast main h3,
+html.a11y-high-contrast main h4,
+html.a11y-high-contrast main p,
+html.a11y-high-contrast main li,
+html.a11y-high-contrast main span {
+    color: #FFFFFF !important;
+}
+
+html.a11y-high-contrast main a,
+html.a11y-high-contrast main button {
+    border-color: #F6DA18 !important;
+}
+
+html.a11y-readable-font body {
+    letter-spacing: 0.04em !important;
+    word-spacing: 0.14em !important;
+    line-height: 1.75 !important;
+}
+
+html.a11y-highlight-links a,
+html.a11y-highlight-links button {
+    outline: 2px solid #F6DA18 !important;
+    outline-offset: 2px;
+    text-decoration: underline !important;
+    text-underline-offset: 3px;
+}
+
+html.a11y-reduce-motion *,
+html.a11y-reduce-motion ::before,
+html.a11y-reduce-motion ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+}
+
+html.a11y-grayscale {
+    filter: grayscale(100%);
+}

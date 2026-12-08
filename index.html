@@ -42,7 +42,7 @@
     </script>
     
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="styles.css?v=27">
+    <link rel="stylesheet" href="styles.css?v=28">
 </head>
 <body class="bg-white text-gray-900 flex flex-col min-h-screen">
 
@@ -54,8 +54,8 @@
             <div class="hidden lg:grid grid-cols-[1fr_auto_1fr] items-start gap-8 xl:gap-12">
 
                 <!-- Left Column: Top-Left Social Utility Row + Left Split Nav -->
-                <div class="flex flex-col gap-5 pt-1">
-                    <div class="h-5 flex items-center gap-4 text-white" aria-label="Social Media Links">
+                <div class="flex flex-col gap-4 pt-1">
+                    <div class="h-7 flex items-center gap-4 text-white" aria-label="Social Media Links">
                         <a href="https://www.facebook.com/californiappc" target="_blank" rel="noopener noreferrer" aria-label="California PPC Facebook Page" title="Facebook"
                            class="text-white/90 hover:text-[#F6DA18] transition-colors text-sm">
                             <i class="fab fa-facebook-f"></i>
@@ -96,9 +96,30 @@
                     </button>
                 </div>
 
-                <!-- Right Column: Right Split Nav -->
-                <div class="flex flex-col gap-5 pt-1">
-                    <div class="h-5" aria-hidden="true"></div>
+                <!-- Right Column: Top-Right Language & Accessibility Controls + Right Split Nav -->
+                <div class="flex flex-col gap-4 pt-1">
+                    <div class="h-7 flex items-center justify-end gap-2.5 notranslate" aria-label="Language and Accessibility Controls">
+                        <div class="relative inline-flex items-center">
+                            <i class="fas fa-globe text-[#F6DA18] text-xs absolute left-2.5 pointer-events-none" aria-hidden="true"></i>
+                            <select id="header-language-select" aria-label="Select Website Language" onchange="window.changeSiteLanguage(this.value)"
+                                    class="appearance-none bg-black/70 hover:bg-black/90 text-white text-xs font-semibold pl-7 pr-6 py-1 rounded-md border border-white/25 focus:border-[#F6DA18] focus:outline-none cursor-pointer transition-colors">
+                                <option value="en">English</option>
+                                <option value="es">Español</option>
+                                <option value="zh-CN">中文 (简体)</option>
+                                <option value="tl">Tagalog</option>
+                                <option value="vi">Tiếng Việt</option>
+                                <option value="ko">한국어</option>
+                                <option value="ar">العربية</option>
+                            </select>
+                            <i class="fas fa-chevron-down text-[9px] text-white/75 absolute right-2 pointer-events-none" aria-hidden="true"></i>
+                        </div>
+
+                        <button id="a11y-menu-btn" type="button" onclick="window.toggleA11yPanel()" aria-expanded="false" aria-controls="a11y-panel" aria-haspopup="dialog" aria-label="Open Accessibility Tools" title="Accessibility &amp; Language Tools"
+                                class="inline-flex items-center gap-1.5 bg-black/70 hover:bg-[#F6DA18] text-white hover:text-black text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md border border-white/25 hover:border-[#F6DA18] transition-colors cursor-pointer">
+                            <i class="fas fa-universal-access text-sm" aria-hidden="true"></i>
+                            <span>Accessibility</span>
+                        </button>
+                    </div>
                     <nav class="flex items-center justify-between gap-4 pl-2 xl:pl-6" aria-label="Primary Navigation Right">
                         <button onclick="window.switchTab('press')" data-tab="press" class="nav-link nav-tab-button">PRESS</button>
                         <button onclick="window.switchTab('directory')" data-tab="directory" class="nav-link nav-tab-button">PARTNERS</button>
@@ -110,7 +131,10 @@
 
             <!-- MOBILE / TABLET HEADER BAR -->
             <div class="flex lg:hidden items-center justify-between">
-                <div class="w-10" aria-hidden="true"></div>
+                <button id="mobile-a11y-btn" type="button" onclick="window.toggleA11yPanel()" aria-expanded="false" aria-controls="a11y-panel" aria-haspopup="dialog" aria-label="Open Accessibility and Language Tools" title="Accessibility &amp; Language"
+                        class="w-10 h-10 flex items-center justify-center text-white hover:text-[#F6DA18] text-xl focus:outline-none rounded-lg border border-white/25 bg-black/40 transition-colors">
+                    <i class="fas fa-universal-access" aria-hidden="true"></i>
+                </button>
                 <button type="button" onclick="window.switchTab('home')" aria-label="California Poor People's Campaign Home" class="focus:outline-none">
                     <img src="images/ca-ppc-emblem-transparent.png" alt="California Poor People's Campaign Emblem" class="h-[120px] w-[120px] sm:h-36 sm:w-36 object-contain drop-shadow-[0_3px_10px_rgba(0,0,0,0.85)]">
                 </button>
@@ -1134,6 +1158,102 @@
         </div>
     </div>
 
+    <!-- ACCESSIBILITY & LANGUAGE SETTINGS PANEL -->
+    <div id="a11y-panel" role="dialog" aria-modal="false" aria-label="Accessibility and Language Settings"
+         class="notranslate hidden fixed top-16 right-4 sm:right-6 z-[70] w-[calc(100vw-2rem)] max-w-sm bg-white text-black rounded-2xl border-4 border-black shadow-[8px_8px_0px_#000000] overflow-hidden">
+        <div class="bg-black text-white px-5 py-3.5 flex items-center justify-between border-b-2 border-[#F6DA18]">
+            <div class="flex items-center gap-2.5">
+                <i class="fas fa-universal-access text-[#F6DA18] text-lg" aria-hidden="true"></i>
+                <h2 class="font-condensed text-lg font-bold uppercase tracking-wider text-white">Accessibility Tools</h2>
+            </div>
+            <button type="button" onclick="window.closeA11yPanel()" aria-label="Close Accessibility Tools"
+                    class="w-8 h-8 rounded-lg bg-white/10 hover:bg-[#F6DA18] hover:text-black flex items-center justify-center text-lg font-bold transition-colors">
+                &times;
+            </button>
+        </div>
+
+        <div class="p-5 space-y-5 max-h-[75vh] overflow-y-auto">
+            <!-- Language Selector (Synced with Header) -->
+            <div>
+                <label for="panel-language-select" class="block font-condensed text-xs font-bold uppercase tracking-widest text-gray-600 mb-1.5">
+                    <i class="fas fa-globe text-ppc-red mr-1" aria-hidden="true"></i> Translate Entire Site
+                </label>
+                <select id="panel-language-select" onchange="window.changeSiteLanguage(this.value)"
+                        class="w-full bg-gray-50 text-black font-semibold text-sm px-3 py-2.5 rounded-lg border-2 border-black focus:outline-none focus:ring-2 focus:ring-[#F6DA18]">
+                    <option value="en">English (Default)</option>
+                    <option value="es">Español (Spanish)</option>
+                    <option value="zh-CN">中文 (简体) (Chinese)</option>
+                    <option value="tl">Tagalog</option>
+                    <option value="vi">Tiếng Việt (Vietnamese)</option>
+                    <option value="ko">한국어 (Korean)</option>
+                    <option value="ar">العربية (Arabic)</option>
+                </select>
+            </div>
+
+            <!-- Text Size Controls -->
+            <div>
+                <div class="flex items-center justify-between mb-1.5">
+                    <span class="font-condensed text-xs font-bold uppercase tracking-widest text-gray-600">
+                        <i class="fas fa-text-height text-ppc-red mr-1" aria-hidden="true"></i> Text Size
+                    </span>
+                    <span id="a11y-font-scale-label" class="text-xs font-bold bg-black text-[#F6DA18] px-2 py-0.5 rounded">100%</span>
+                </div>
+                <div class="grid grid-cols-3 gap-2">
+                    <button type="button" onclick="window.adjustFontSize(-10)" aria-label="Decrease text size"
+                            class="py-2 px-3 rounded-lg border-2 border-black bg-gray-100 hover:bg-[#F6DA18] font-bold text-sm transition-colors">A&minus;</button>
+                    <button type="button" onclick="window.resetFontSize()" aria-label="Reset text size to 100%"
+                            class="py-2 px-3 rounded-lg border-2 border-black bg-gray-100 hover:bg-[#F6DA18] font-bold text-xs uppercase transition-colors">Default</button>
+                    <button type="button" onclick="window.adjustFontSize(10)" aria-label="Increase text size"
+                            class="py-2 px-3 rounded-lg border-2 border-black bg-gray-100 hover:bg-[#F6DA18] font-bold text-sm transition-colors">A+</button>
+                </div>
+            </div>
+
+            <!-- Manual Accessibility Feature Toggles -->
+            <div class="space-y-2.5">
+                <span class="block font-condensed text-xs font-bold uppercase tracking-widest text-gray-600">Display &amp; Reading Modes</span>
+
+                <button type="button" id="a11y-toggle-contrast" role="switch" aria-checked="false" onclick="window.toggleA11yOption('highContrast')"
+                        class="a11y-option-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl border-2 border-black bg-gray-50 hover:bg-gray-100 text-left transition-colors">
+                    <span class="flex items-center gap-2.5 text-sm font-bold"><i class="fas fa-adjust w-4 text-center"></i> High Contrast</span>
+                    <span class="a11y-pill text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-gray-200 text-gray-700">Off</span>
+                </button>
+
+                <button type="button" id="a11y-toggle-readable" role="switch" aria-checked="false" onclick="window.toggleA11yOption('readableFont')"
+                        class="a11y-option-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl border-2 border-black bg-gray-50 hover:bg-gray-100 text-left transition-colors">
+                    <span class="flex items-center gap-2.5 text-sm font-bold"><i class="fas fa-book-reader w-4 text-center"></i> Readable Spacing</span>
+                    <span class="a11y-pill text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-gray-200 text-gray-700">Off</span>
+                </button>
+
+                <button type="button" id="a11y-toggle-links" role="switch" aria-checked="false" onclick="window.toggleA11yOption('highlightLinks')"
+                        class="a11y-option-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl border-2 border-black bg-gray-50 hover:bg-gray-100 text-left transition-colors">
+                    <span class="flex items-center gap-2.5 text-sm font-bold"><i class="fas fa-link w-4 text-center"></i> Highlight Links</span>
+                    <span class="a11y-pill text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-gray-200 text-gray-700">Off</span>
+                </button>
+
+                <button type="button" id="a11y-toggle-motion" role="switch" aria-checked="false" onclick="window.toggleA11yOption('reduceMotion')"
+                        class="a11y-option-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl border-2 border-black bg-gray-50 hover:bg-gray-100 text-left transition-colors">
+                    <span class="flex items-center gap-2.5 text-sm font-bold"><i class="fas fa-pause-circle w-4 text-center"></i> Reduce Motion</span>
+                    <span class="a11y-pill text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-gray-200 text-gray-700">Off</span>
+                </button>
+
+                <button type="button" id="a11y-toggle-grayscale" role="switch" aria-checked="false" onclick="window.toggleA11yOption('grayscale')"
+                        class="a11y-option-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl border-2 border-black bg-gray-50 hover:bg-gray-100 text-left transition-colors">
+                    <span class="flex items-center gap-2.5 text-sm font-bold"><i class="fas fa-eye w-4 text-center"></i> Grayscale</span>
+                    <span class="a11y-pill text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-gray-200 text-gray-700">Off</span>
+                </button>
+            </div>
+
+            <!-- Reset All -->
+            <button type="button" onclick="window.resetAllA11y()"
+                    class="w-full py-2.5 px-4 rounded-xl bg-black hover:bg-gray-800 text-[#F6DA18] font-condensed font-bold text-sm uppercase tracking-wider transition-colors">
+                <i class="fas fa-undo mr-1.5" aria-hidden="true"></i> Reset All Settings
+            </button>
+        </div>
+    </div>
+
+    <!-- Hidden Google Translate Mount -->
+    <div id="google_translate_element" class="hidden" aria-hidden="true"></div>
+
     <!-- Clipboard Copy Toast -->
     <div id="clipboard-toast" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] hidden items-center gap-2.5 bg-black text-[#F6DA18] border-2 border-[#F6DA18] px-5 py-3 rounded-xl shadow-[4px_4px_0px_#000000] font-sans text-sm font-bold tracking-wide">
         <i class="fas fa-check-circle"></i>
@@ -1141,6 +1261,18 @@
     </div>
 
     <!-- App Script -->
-    <script src="app.js?v=26"></script>
+    <script src="app.js?v=27"></script>
+    <script>
+        function googleTranslateElementInit() {
+            if (window.google && window.google.translate) {
+                new google.translate.TranslateElement({
+                    pageLanguage: 'en',
+                    includedLanguages: 'en,es,zh-CN,tl,vi,ko,ar',
+                    autoDisplay: false
+                }, 'google_translate_element');
+            }
+        }
+    </script>
+    <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async defer></script>
 </body>
 </html>
