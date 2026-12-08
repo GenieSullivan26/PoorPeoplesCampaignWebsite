@@ -117,6 +117,60 @@ body.has-solid-header .site-header {
     color: #F6DA18 !important;
 }
 
+/* Two-Tone Curved Footer Social Badges & Navigation */
+.footer-social-badge {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 9999px;
+    background-color: #F6DA18;
+    color: #111111;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+    transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    flex-shrink: 0;
+}
+
+@media (min-width: 640px) {
+    .footer-social-badge {
+        width: 3.5rem;
+        height: 3.5rem;
+        font-size: 1.5rem;
+    }
+}
+
+@media (min-width: 768px) {
+    .footer-social-badge {
+        width: 4.25rem;
+        height: 4.25rem;
+        font-size: 1.75rem;
+    }
+}
+
+.footer-social-badge:hover {
+    background-color: #E2C60F;
+    transform: translateY(-2px) scale(1.06);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+}
+
+.footer-nav-link {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 700;
+    font-size: 1.15rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #111111;
+    white-space: nowrap;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.footer-nav-link:hover {
+    opacity: 0.65;
+    transform: translateY(-1px);
+}
+
 /* Logo Silhouette Graphics */
 .crowd-silhouette {
     filter: drop-shadow(0px -2px 0px rgba(0,0,0,0.8));
