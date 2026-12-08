@@ -1486,7 +1486,9 @@ function closeMobileMenu() {
 
 function handleInitialRoute() {
     const hash = window.location.hash.replace('#', '');
-    if (hash && ['home', 'directory', 'about', 'action', 'press', 'donate'].includes(hash)) {
+    if (hash === 'news') {
+        window.switchTab('press', false);
+    } else if (hash && ['home', 'directory', 'about', 'action', 'press', 'donate'].includes(hash)) {
         window.switchTab(hash, false);
     } else {
         window.switchTab('home', false);
