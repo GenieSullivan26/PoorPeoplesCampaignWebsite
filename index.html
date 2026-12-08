@@ -48,14 +48,14 @@
 
     <!-- TRANSPARENT OVERLAY HEADER (SCROLLS WITH PAGE) -->
     <header id="site-header" class="site-header absolute top-0 left-0 right-0 z-50 transition-all duration-300">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 pb-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 pb-3">
 
             <!-- DESKTOP SPLIT-NAV HEADER -->
-            <div class="hidden lg:grid grid-cols-[1fr_auto_1fr] items-end gap-8 xl:gap-12">
+            <div class="hidden lg:grid grid-cols-[1fr_auto_1fr] items-start gap-8 xl:gap-12">
 
                 <!-- Left Column: Top-Left Social Utility Row + Left Split Nav -->
-                <div class="flex flex-col justify-between gap-5 pb-9 xl:pb-11">
-                    <div class="flex items-center gap-4 text-white" aria-label="Social Media Links">
+                <div class="flex flex-col gap-5 pt-1">
+                    <div class="h-5 flex items-center gap-4 text-white" aria-label="Social Media Links">
                         <a href="https://www.facebook.com/californiappc" target="_blank" rel="noopener noreferrer" aria-label="California PPC Facebook Page" title="Facebook"
                            class="text-white/90 hover:text-[#F6DA18] transition-colors text-sm">
                             <i class="fab fa-facebook-f"></i>
@@ -90,14 +90,15 @@
                 </div>
 
                 <!-- Center Column: Prominent Centered Circular Emblem -->
-                <div class="flex justify-center">
+                <div class="flex justify-center pt-1">
                     <button type="button" onclick="window.switchTab('home')" aria-label="California Poor People's Campaign Home" class="group focus:outline-none flex-shrink-0">
                         <img src="images/ca-ppc-emblem-transparent.png" alt="California Poor People's Campaign Emblem" class="h-[168px] w-[168px] xl:h-48 xl:w-48 object-contain drop-shadow-[0_4px_12px_rgba(0,0,0,0.85)] transition-transform duration-200 group-hover:scale-[1.03]">
                     </button>
                 </div>
 
                 <!-- Right Column: Right Split Nav -->
-                <div class="flex flex-col justify-end pb-9 xl:pb-11">
+                <div class="flex flex-col gap-5 pt-1">
+                    <div class="h-5" aria-hidden="true"></div>
                     <nav class="flex items-center justify-between gap-4 pl-2 xl:pl-6" aria-label="Primary Navigation Right">
                         <button onclick="window.switchTab('press')" data-tab="press" class="nav-link nav-tab-button">PRESS</button>
                         <button onclick="window.switchTab('directory')" data-tab="directory" class="nav-link nav-tab-button">PARTNERS</button>
