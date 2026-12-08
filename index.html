@@ -42,7 +42,7 @@
     </script>
     
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="styles.css?v=28">
+    <link rel="stylesheet" href="styles.css?v=29">
 </head>
 <body class="bg-white text-gray-900 flex flex-col min-h-screen">
 
@@ -213,136 +213,6 @@
                                 <button onclick="window.switchTab('directory')" class="bg-white text-black hover:bg-gray-100 font-condensed font-bold text-xl px-8 py-4 rounded-xl border-3 border-black shadow-[4px_4px_0px_#000000] hover:translate-y-[-2px] transition-all flex items-center justify-center gap-3">
                                     <i class="fas fa-users text-2xl text-ppc-red"></i> PARTNERS
                                 </button>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-            </div>
-
-            <!-- REGIONAL BREAKDOWN & INTERACTIVE CALIFORNIA MAP SECTION -->
-            <div class="py-16 lg:py-20 bg-gray-50 border-b-4 border-black">
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-                    <!-- Section Header & Segmented Region Switcher -->
-                    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 pb-6 border-b-2 border-black/15">
-                        <div class="max-w-2xl">
-                            <h2 class="text-3xl sm:text-5xl font-black uppercase text-black tracking-tight leading-none">California Regional Breakdown</h2>
-                            <p class="text-gray-700 text-base sm:text-lg mt-3">
-                                Select Northern or Southern California to connect with local organizing hubs, regional campaign priorities, and upcoming assemblies across all 58 counties.
-                            </p>
-                        </div>
-
-                        <!-- Editorial Segmented Region Toggle -->
-                        <div class="inline-flex bg-black p-1.5 rounded-xl border-2 border-black shadow-[4px_4px_0px_#000000] self-start md:self-auto" role="tablist" aria-label="California Regions">
-                            <button id="btn-region-norcal" role="tab" aria-selected="true" onclick="window.selectRegion('norcal')" class="region-toggle-btn active">
-                                Northern CA <span class="ml-1.5 text-xs opacity-75">(48)</span>
-                            </button>
-                            <button id="btn-region-socal" role="tab" aria-selected="false" onclick="window.selectRegion('socal')" class="region-toggle-btn">
-                                Southern CA <span class="ml-1.5 text-xs opacity-75">(10)</span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-
-                        <!-- LEFT: EDITORIAL DARK CARTOGRAPHIC CALIFORNIA MAP -->
-                        <div class="lg:col-span-5 bg-[#0D0D0D] text-white rounded-2xl border-4 border-black shadow-[8px_8px_0px_#000000] p-6 flex flex-col justify-between relative overflow-hidden">
-                            <!-- Subtle Technical Grid Backdrop -->
-                            <div class="absolute inset-0 opacity-[0.07] pointer-events-none" style="background-image: linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px); background-size: 28px 28px;" aria-hidden="true"></div>
-
-                            <!-- Map Top Bar -->
-                            <div class="relative z-10 flex items-center justify-between border-b border-white/15 pb-3 mb-4">
-                                <span class="font-condensed text-sm tracking-widest uppercase text-gray-300">Statewide Organizing Atlas</span>
-                                <span class="text-[11px] font-bold uppercase tracking-wider text-[#F6DA18] bg-white/10 px-2.5 py-1 rounded">58 Counties</span>
-                            </div>
-
-                            <!-- Accurate Editorial California SVG Map -->
-                            <div class="relative z-10 flex-grow flex items-center justify-center py-2">
-                                <svg viewBox="0 0 420 490" class="ca-map-svg w-full max-w-[330px] h-auto" role="img" aria-label="Interactive map of Northern and Southern California organizing regions">
-                                    <g id="ca-map-group">
-                                        <!-- NORTHERN CALIFORNIA (Accurate Coastline & Sierra Nevada Contour) -->
-                                        <path id="map-path-norcal" onclick="window.selectRegion('norcal')" class="map-region active-region"
-                                              d="M 86,28 L 214,28 L 214,158 L 326,304 L 315,326 L 146,326 L 132,302 L 122,282 L 106,262 L 102,248 L 114,236 L 104,224 L 94,206 L 86,184 L 74,154 L 68,128 L 70,104 L 64,86 L 76,62 L 82,42 Z"
-                                              tabindex="0" role="button" aria-label="Select Northern California Region" />
-
-                                        <!-- SOUTHERN CALIFORNIA (Point Conception, LA Basin, San Diego & Colorado River) -->
-                                        <path id="map-path-socal" onclick="window.selectRegion('socal')" class="map-region"
-                                              d="M 146,326 L 315,326 L 326,304 L 348,334 L 364,358 L 368,382 L 358,412 L 356,438 L 346,450 L 270,456 L 258,434 L 244,412 L 224,394 L 198,384 L 172,374 L 154,364 L 148,346 Z"
-                                              tabindex="0" role="button" aria-label="Select Southern California Region" />
-
-                                        <!-- Crisp Regional Dividing Line -->
-                                        <line x1="146" y1="326" x2="315" y2="326" stroke="#000000" stroke-width="2" stroke-dasharray="5 4" class="pointer-events-none" />
-
-                                        <!-- Subtle Editorial City Markers -->
-                                        <g class="pointer-events-none">
-                                            <!-- Eureka -->
-                                            <circle cx="78" cy="96" r="3.5" class="map-pin-norcal" />
-                                            <text x="88" y="100" class="map-city-label map-label-norcal">EUREKA</text>
-
-                                            <!-- Sacramento -->
-                                            <circle cx="154" cy="196" r="4.5" class="map-pin-norcal" />
-                                            <text x="164" y="200" class="map-city-label map-label-norcal">SACRAMENTO</text>
-
-                                            <!-- Bay Area / Oakland / SF -->
-                                            <circle cx="110" cy="232" r="4.5" class="map-pin-norcal" />
-                                            <line x1="104" y1="232" x2="86" y2="232" stroke="#FFFFFF" stroke-width="1.2" opacity="0.7" />
-                                            <text x="82" y="236" text-anchor="end" class="map-city-label map-label-light">BAY AREA</text>
-
-                                            <!-- Central Valley / Fresno -->
-                                            <circle cx="206" cy="276" r="4" class="map-pin-norcal" />
-                                            <text x="216" y="280" class="map-city-label map-label-norcal">FRESNO</text>
-
-                                            <!-- Los Angeles -->
-                                            <circle cx="226" cy="390" r="4.5" class="map-pin-socal" />
-                                            <line x1="220" y1="390" x2="188" y2="398" stroke="#FFFFFF" stroke-width="1.2" opacity="0.7" />
-                                            <text x="184" y="402" text-anchor="end" class="map-city-label map-label-light">LOS ANGELES</text>
-
-                                            <!-- Inland Empire -->
-                                            <circle cx="282" cy="392" r="3.5" class="map-pin-socal" />
-                                            <text x="291" y="388" class="map-city-label map-label-socal">INLAND</text>
-                                            <text x="291" y="399" class="map-city-label map-label-socal">EMPIRE</text>
-
-                                            <!-- San Diego -->
-                                            <circle cx="272" cy="444" r="4.5" class="map-pin-socal" />
-                                            <line x1="266" y1="444" x2="238" y2="452" stroke="#FFFFFF" stroke-width="1.2" opacity="0.7" />
-                                            <text x="234" y="456" text-anchor="end" class="map-city-label map-label-light">SAN DIEGO</text>
-                                        </g>
-                                    </g>
-                                </svg>
-                            </div>
-
-                            <!-- Map Footer Legend -->
-                            <div class="relative z-10 flex items-center justify-between pt-3 border-t border-white/15 text-xs text-gray-400">
-                                <div class="flex items-center gap-4">
-                                    <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-[#F6DA18] inline-block"></span> Active Region</span>
-                                    <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-[#2A2A2A] border border-white/25 inline-block"></span> Click to Switch</span>
-                                </div>
-                                <span id="map-active-counties" class="font-condensed font-bold text-[#F6DA18] tracking-wider uppercase">48 Counties</span>
-                            </div>
-                        </div>
-
-                        <!-- RIGHT: ACTIONABLE REGIONAL ORGANIZING PANEL -->
-                        <div class="lg:col-span-7 bg-white rounded-2xl border-4 border-black shadow-[8px_8px_0px_#000000] p-6 sm:p-8 flex flex-col justify-between">
-                            <div>
-                                <!-- Region Header -->
-                                <div class="border-b-2 border-black pb-5 mb-6">
-                                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                                        <span id="region-tagline" class="text-xs font-bold text-ppc-red uppercase tracking-widest">Bay Area, Sacramento Valley, North Coast, &amp; Central Valley</span>
-                                        <span id="region-county-pill" class="bg-black text-[#F6DA18] px-3 py-1 rounded text-xs font-condensed font-bold uppercase tracking-wider">48 Counties &bull; 5 Hubs</span>
-                                    </div>
-                                    <h3 id="region-title" class="text-3xl sm:text-4xl font-black uppercase text-black leading-tight">Northern California Region</h3>
-                                </div>
-
-                                <!-- Region Summary -->
-                                <p id="region-description" class="text-gray-700 text-base leading-relaxed mb-6 font-normal">
-                                    Northern California leads grassroots organizing against systemic poverty and displacement. From union halls in Oakland and San Francisco to farmworker alliances in the Central Valley, we are fighting for living wages, healthcare, and voting rights.
-                                </p>
-
-                                <!-- Dynamic Regional Content (Priorities, Clickable Hubs, Actions) -->
-                                <div id="region-stats-container">
-                                    <!-- Injected via JavaScript -->
-                                </div>
                             </div>
                         </div>
 
@@ -1261,7 +1131,7 @@
     </div>
 
     <!-- App Script -->
-    <script src="app.js?v=27"></script>
+    <script src="app.js?v=28"></script>
     <script>
         function googleTranslateElementInit() {
             if (window.google && window.google.translate) {
