@@ -63,28 +63,28 @@ h1, h2, h3, h4, .font-heading {
 }
 
 body.has-solid-header #main-content {
-    padding-top: 5.25rem;
+    padding-top: 6.75rem;
 }
 
 @media (min-width: 1024px) {
     body.has-solid-header #main-content {
-        padding-top: 7.75rem;
+        padding-top: 9.75rem;
     }
 }
 
-/* Condensed Yellow Editorial Navigation Links */
+/* Condensed Editorial Navigation Links: Crisp White Default, Yellow Selected/Hover */
 .nav-tab-button {
     position: relative;
     font-family: 'Oswald', sans-serif;
     font-weight: 700;
-    font-size: 1.15rem;
+    font-size: 1.2rem;
     line-height: 1.2;
     text-transform: uppercase;
     letter-spacing: 0.06em;
     white-space: nowrap;
     padding: 0.25rem 0.15rem;
-    color: #F6DA18;
-    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.75);
+    color: #FFFFFF;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
     transition: color 0.2s ease-in-out;
 }
 
@@ -94,7 +94,7 @@ body.has-solid-header #main-content {
     bottom: -4px;
     left: 0;
     right: 0;
-    height: 2px;
+    height: 3px;
     background-color: #F6DA18;
     transform: scaleX(0);
     transform-origin: center;
@@ -102,21 +102,25 @@ body.has-solid-header #main-content {
 }
 
 .nav-tab-button:hover {
-    color: #FFFFFF;
+    color: #F6DA18;
 }
 
 .nav-tab-button:hover::after {
     transform: scaleX(1);
-    background-color: #FFFFFF;
+    background-color: #F6DA18;
 }
 
 .nav-tab-button.active {
-    color: #FFFFFF;
+    color: #F6DA18;
 }
 
 .nav-tab-button.active::after {
     transform: scaleX(1);
     background-color: #F6DA18;
+}
+
+.mobile-nav-link.active {
+    color: #F6DA18 !important;
 }
 
 /* Logo Silhouette Graphics */
